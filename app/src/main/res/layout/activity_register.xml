@@ -17,218 +17,213 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_header_sh"
-            android:paddingBottom="76dp">
+            android:paddingBottom="36dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:paddingHorizontal="28dp"
-                android:paddingTop="44dp">
+                android:paddingHorizontal="24dp"
+                android:paddingTop="20dp">
 
-                <ImageView
-                    android:layout_width="96dp"
-                    android:layout_height="96dp"
-                    android:background="@drawable/bg_logo_circle_sh"
-                    android:contentDescription="@string/login_logo_desc"
-                    android:elevation="6dp"
-                    android:padding="16dp"
-                    android:src="@drawable/ic_logo" />
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    app:cardBackgroundColor="@color/sh_card"
+                    app:cardCornerRadius="32dp"
+                    app:cardElevation="4dp"
+                    app:strokeWidth="0dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/login_logo_desc"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_logo" />
+                </com.google.android.material.card.MaterialCardView>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
+                    android:layout_marginTop="8dp"
                     android:text="@string/register_title"
-                    android:textColor="#FFFFFF"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                    android:textColor="@color/sh_card"
                     android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/app_name"
-                    android:textColor="#FF9800"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.15" />
             </LinearLayout>
         </FrameLayout>
 
         <!-- Form card -->
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="-52dp"
-            android:background="@drawable/bg_card_sh"
-            android:elevation="8dp"
-            android:orientation="vertical"
-            android:padding="24dp">
+            android:layout_marginTop="-24dp"
+            app:cardBackgroundColor="@color/sh_card"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="@string/register_nom_label"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="@color/sh_primary"
-                app:hintTextColor="@color/sh_primary">
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etNom"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:autofillHints="personFamilyName"
-                    android:imeOptions="actionNext"
-                    android:inputType="textPersonName|textCapWords"
-                    android:minHeight="56dp"
-                    android:textColor="@color/sh_ink" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginBottom="6dp"
+                    android:hint="@string/register_nom_label"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/sh_primary"
+                    app:hintTextColor="@color/sh_primary">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="@string/register_prenom_label"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="@color/sh_primary"
-                app:hintTextColor="@color/sh_primary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="personFamilyName"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPersonName|textCapWords"
+                        android:paddingVertical="10dp"
+                        android:textColor="@color/sh_ink" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPrenom"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:autofillHints="personGivenName"
-                    android:imeOptions="actionNext"
-                    android:inputType="textPersonName|textCapWords"
-                    android:minHeight="56dp"
-                    android:textColor="@color/sh_ink" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginBottom="6dp"
+                    android:hint="@string/register_prenom_label"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/sh_primary"
+                    app:hintTextColor="@color/sh_primary">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="Adresse e-mail"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="@color/sh_primary"
-                app:hintTextColor="@color/sh_primary"
-                app:startIconDrawable="@drawable/ic_email"
-                app:startIconTint="@color/sh_primary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPrenom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="personGivenName"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPersonName|textCapWords"
+                        android:paddingVertical="10dp"
+                        android:textColor="@color/sh_ink" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etEmail"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:autofillHints="emailAddress"
-                    android:imeOptions="actionNext"
-                    android:inputType="textEmailAddress"
-                    android:minHeight="56dp"
-                    android:textColor="@color/sh_ink" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginBottom="6dp"
+                    android:hint="@string/login_email_label"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/sh_primary"
+                    app:hintTextColor="@color/sh_primary"
+                    app:startIconDrawable="@drawable/ic_email"
+                    app:startIconTint="@color/sh_primary">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
-                android:hint="Mot de passe"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="@color/sh_primary"
-                app:endIconMode="password_toggle"
-                app:endIconTint="@color/sh_ink_soft"
-                app:hintTextColor="@color/sh_primary"
-                app:startIconDrawable="@drawable/ic_lock"
-                app:startIconTint="@color/sh_primary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="emailAddress"
+                        android:imeOptions="actionNext"
+                        android:inputType="textEmailAddress"
+                        android:paddingVertical="10dp"
+                        android:textColor="@color/sh_ink" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etPassword"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:autofillHints="newPassword"
-                    android:imeOptions="actionNext"
-                    android:inputType="textPassword"
-                    android:minHeight="56dp"
-                    android:textColor="@color/sh_ink" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginBottom="6dp"
+                    android:hint="@string/login_password_label"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/sh_primary"
+                    app:endIconMode="password_toggle"
+                    app:hintTextColor="@color/sh_primary"
+                    app:startIconDrawable="@drawable/ic_lock"
+                    app:startIconTint="@color/sh_primary">
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
-                android:hint="Confirmer le mot de passe"
-                app:boxCornerRadiusBottomEnd="14dp"
-                app:boxCornerRadiusBottomStart="14dp"
-                app:boxCornerRadiusTopEnd="14dp"
-                app:boxCornerRadiusTopStart="14dp"
-                app:boxStrokeColor="@color/sh_primary"
-                app:endIconMode="password_toggle"
-                app:endIconTint="@color/sh_ink_soft"
-                app:hintTextColor="@color/sh_primary"
-                app:startIconDrawable="@drawable/ic_lock"
-                app:startIconTint="@color/sh_primary">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="newPassword"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPassword"
+                        android:paddingVertical="10dp"
+                        android:textColor="@color/sh_ink" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etConfirm"
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:autofillHints="newPassword"
-                    android:imeOptions="actionDone"
-                    android:inputType="textPassword"
-                    android:minHeight="56dp"
-                    android:textColor="@color/sh_ink" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginBottom="12dp"
+                    android:hint="@string/register_confirm_label"
+                    app:boxCornerRadiusBottomEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxStrokeColor="@color/sh_primary"
+                    app:endIconMode="password_toggle"
+                    app:hintTextColor="@color/sh_primary"
+                    app:startIconDrawable="@drawable/ic_lock"
+                    app:startIconTint="@color/sh_primary">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRegister"
-                style="@style/Widget.MaterialComponents.Button"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="S'inscrire"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:backgroundTint="@color/sh_primary"
-                app:cornerRadius="28dp"
-                app:elevation="0dp" />
-        </LinearLayout>
-        <TextView
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etConfirm"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="newPassword"
+                        android:imeOptions="actionDone"
+                        android:inputType="textPassword"
+                        android:paddingVertical="10dp"
+                        android:textColor="@color/sh_ink" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRegister"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/register_button"
+                    android:textAllCaps="false"
+                    android:textColor="@color/sh_card"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/sh_primary"
+                    app:cornerRadius="24dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/tvGoLogin"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="28dp"
-            android:gravity="center_vertical"
-            android:minHeight="48dp"
-            android:paddingHorizontal="8dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="12dp"
             android:text="@string/register_already_account"
             android:textColor="@color/sh_primary"
-            android:textSize="15sp"
             android:textStyle="bold" />
-
 
     </LinearLayout>
 </ScrollView>

@@ -3,7 +3,14 @@
     <!-- Application -->
     <string name="app_name">StudentHub</string>
     <string name="app_tagline">StudentHub</string>
+    <string name="meal_price">%1$.0f DT</string>
+    <string name="meal_rating">%1$.1f</string>
+    <string name="meal_warning">⚠ %1$s</string>
 
+    <string name="home_upcoming">À venir</string>
+    <string name="home_change_by">Modification possible jusqu’au lundi 30</string>
+    <string name="home_edit_delivery">Modifier la livraison</string>
+    <string name="home_selection_title">Sélection du\njour</string>
     <!-- Login -->
     <string name="login_logo_desc">Application logo</string>
     <string name="login_welcome">Welcome back</string>
@@ -13,6 +20,8 @@
     <string name="login_password_label">Password</string>
     <string name="login_forgot">Forgot password?</string>
     <string name="login_button">Sign in</string>
+    <string name="login_or">or</string>
+    <string name="login_google">Continue with Google</string>
     <string name="login_new_here">New here?</string>
     <string name="login_create_account">Create an account</string>
     <string name="login_footer">StudentHub — Organize your university life</string>

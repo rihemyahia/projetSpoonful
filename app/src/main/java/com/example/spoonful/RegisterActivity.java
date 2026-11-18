@@ -44,6 +44,7 @@ public class RegisterActivity extends AppCompatActivity {
                 return;
             }
 
+
             if (!Patterns.EMAIL_ADDRESS.matcher(mail).matches()) {
                 Toast.makeText(this, "Adresse e-mail invalide", Toast.LENGTH_SHORT).show();
                 return;
@@ -63,8 +64,12 @@ public class RegisterActivity extends AppCompatActivity {
 
             if (id > 0) {
                 Toast.makeText(this, "Inscription réussie.", Toast.LENGTH_SHORT).show();
-                finish();
-            } else {
+
+                Intent intent = new Intent(RegisterActivity.this, LocationActivity.class);
+                intent.putExtra("email", mail);
+                intent.putExtra("prenom", prenom);
+                startActivity(intent);
+                finish();            } else {
                 Toast.makeText(this, "Echec de l'ajout d'un utilisateur", Toast.LENGTH_SHORT).show();
             }
         });

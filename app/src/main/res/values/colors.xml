@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- StudentHub palette -->
-    <color name="sh_primary">#3949AB</color>       <!-- indigo -->
-    <color name="sh_primary_dark">#283593</color>  <!-- indigo foncé -->
-    <color name="sh_accent">#FF9800</color>        <!-- ambre -->
-    <color name="sh_surface">#F5F7FB</color>       <!-- fond -->
-    <color name="sh_card">#FFFFFF</color>          <!-- carte -->
-    <color name="sh_ink">#1A1C2E</color>           <!-- texte principal -->
-    <color name="sh_ink_soft">#5A5F7D</color>      <!-- texte secondaire -->
-    <color name="sh_divider">#E3E7F0</color>       <!-- séparateur --></resources>
+    <!-- Organic meal kit palette -->
+    <color name="sh_primary">#2E7D32</color>
+    <color name="sh_primary_dark">#1B5E20</color>
+    <color name="sh_accent">#C0CA33</color>
+    <color name="sh_surface">#F3F7F2</color>
+    <color name="sh_card">#FFFFFF</color>
+    <color name="sh_ink">#14261A</color>
+    <color name="sh_ink_soft">#52665A</color>
+    <color name="sh_divider">#DCE6DD</color>
+    <color name="sh_header_subtitle">#CFE8D1</color>
+    <color name="sh_bg_center">#3B8A47</color>
+    <color name="sh_bg_edge">#0E3B1D</color>
+</resources>
