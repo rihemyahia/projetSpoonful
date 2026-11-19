@@ -1,4 +1,4 @@
-package com.example.spoonful;
+package com.example.spoonful.Model;
 
 
 public class User {

@@ -3,6 +3,8 @@
     <!-- Application -->
     <string name="app_name">Spoonful</string>
     <string name="app_tagline">spoofull</string>
+    <string name="recipe_header_title">Recipes</string>
+    <string name="recipe_header_subtitle">Discover and explore delicious recipes</string>
 
     <!-- Login -->
     <string name="login_logo_desc">Logo de l\'application</string>
@@ -28,11 +30,13 @@
     <string name="home_selection_title">Sélection du\njour</string>
     <!-- Register -->
     <string name="register_title">Créer un compte</string>
+    <string name="register_subtitle">Inscrivez-vous pour continuer</string>
     <string name="register_nom_label">Nom</string>
     <string name="register_prenom_label">Prénom</string>
     <string name="register_confirm_label">Confirmer le mot de passe</string>
     <string name="register_button">S\'inscrire</string>
     <string name="register_already_account">J\'ai déjà un compte</string>
+    <string name="register_login_action">Se connecter</string>
 
     <!-- Home -->
     <string name="home_bienvenue">Bienvenue, %1$s !</string>

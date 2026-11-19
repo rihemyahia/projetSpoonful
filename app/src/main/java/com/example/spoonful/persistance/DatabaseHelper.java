@@ -1,0 +1,409 @@
+package com.example.spoonful.persistance;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class DatabaseHelper extends SQLiteOpenHelper {
+
+    // Database
+    public static final String DB_NAME = "gestion_comptes.db";
+    public static final int DB_VERSION = 16;
+
+    // Tables
+    public static final String TABLE_RECIPE_INGREDIENTS = "recipe_ingredients";
+    public static final String TABLE_CART = "cart";
+    public static final String TABLE_USERS = "users";
+    public static final String TABLE_SUBJECTS = "subjects";
+    public static final String TABLE_SETTINGS = "settings";
+    public static final String TABLE_MEALS = "meals";
+    public static final String TABLE_USER_ORDERS = "user_orders";
+    public static final String TABLE_ORDER_ITEMS = "order_items";
+
+    // Recipe ingredients columns
+    public static final String COL_RECIPE_INGREDIENT_ID = "id";
+    public static final String COL_RECIPE_INGREDIENT_MEAL_ID = "meal_id";
+    public static final String COL_RECIPE_INGREDIENT_NAME = "name";
+    public static final String COL_RECIPE_INGREDIENT_QUANTITY = "quantity";
+    public static final String COL_RECIPE_INGREDIENT_UNIT = "unit";
+
+    // General columns
+    public static final String COL_ID = "id";
+
+    // Settings columns
+    public static final String COL_SETTING_KEY = "setting_key";
+    public static final String COL_SETTING_USER = "user_email";
+    public static final String COL_SETTING_VALUE = "setting_value";
+
+    // Cart columns
+    public static final String COL_CART_ID = "id";
+    public static final String COL_CART_MEAL_ID = "meal_id";
+    public static final String COL_CART_MEAL_NAME = "meal_name";
+    public static final String COL_CART_PRICE = "price";
+    public static final String COL_CART_IMAGE = "image_name";
+    public static final String COL_CART_QUANTITY = "quantity";
+    public static final String COL_CART_USER = "user_email";
+    public static final String COL_CART_IS_INGREDIENT = "is_ingredient";
+    public static final String COL_CART_INGREDIENT_NAME = "ingredient_name";
+    public static final String COL_CART_INGREDIENT_QTY = "ingredient_qty";
+    public static final String COL_CART_UNIT = "unit";
+
+    // Meal columns
+    public static final String COL_MEAL_ID = "id";
+    public static final String COL_MEAL_NAME = "name";
+    public static final String COL_MEAL_PRICE = "price";
+    public static final String COL_MEAL_RATING = "rating";
+    public static final String COL_MEAL_IMAGE = "image_name";
+    public static final String COL_MEAL_INGREDIENTS = "ingredients";
+    public static final String COL_MEAL_DIET = "diet_type";
+
+    // Meal type columns
+    public static final String COL_MEAL_FOR_SALE = "for_sale";
+    public static final String COL_MEAL_HAS_RECIPE = "has_recipe";
+    public static final String COL_MEAL_SERVINGS = "original_servings";
+
+    // Nutrition columns
+    public static final String COL_CALORIES = "calories";
+    public static final String COL_FAT_PERCENT = "fat_percent";
+    public static final String COL_PROTEIN_PERCENT = "protein_percent";
+    public static final String COL_CARB_PERCENT = "carb_percent";
+
+    // Subjects columns
+    public static final String COL_SUBJECTS_ID = "id";
+    public static final String COL_NAME = "name";
+    public static final String COL_CODE = "code";
+    public static final String COL_TEACHER = "teacher";
+    public static final String COL_DESCRIPTION = "description";
+    public static final String COL_USER_ID = "user_id";
+
+    // Users columns
+    public static final String COL_NOM = "nom";
+    public static final String COL_PRENOM = "prenom";
+    public static final String COL_EMAIL = "email";
+    public static final String COL_PASSWORD = "password";
+
+    // Order columns
+    public static final String COL_ORDER_ID = "id";
+    public static final String COL_ORDER_USER = "user_email";
+    public static final String COL_ORDER_DATE = "order_date";
+    public static final String COL_ORDER_TOTAL = "total_price";
+    public static final String COL_ORDER_STATUS = "status";
+
+    // Order items columns
+    public static final String COL_ORDER_ITEM_ID = "id";
+    public static final String COL_ORDER_ITEM_ORDER_ID = "order_id";
+    public static final String COL_ORDER_ITEM_MEAL_ID = "meal_id";
+    public static final String COL_ORDER_ITEM_QUANTITY = "quantity";
+    public static final String COL_ORDER_ITEM_PRICE = "unit_price";
+
+
+    public DatabaseHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+
+    // Enable foreign keys
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
+    }
+
+
+    // Create recipe ingredients table
+    private void createRecipeIngredientsTable(SQLiteDatabase db) {
+
+        String sql = "CREATE TABLE IF NOT EXISTS " +
+                TABLE_RECIPE_INGREDIENTS + " (" +
+                COL_RECIPE_INGREDIENT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_RECIPE_INGREDIENT_MEAL_ID + " INTEGER NOT NULL, " +
+                COL_RECIPE_INGREDIENT_NAME + " TEXT NOT NULL, " +
+                COL_RECIPE_INGREDIENT_QUANTITY + " REAL NOT NULL, " +
+                COL_RECIPE_INGREDIENT_UNIT + " TEXT NOT NULL, " +
+                "FOREIGN KEY(" + COL_RECIPE_INGREDIENT_MEAL_ID + ") REFERENCES " +
+                TABLE_MEALS + "(" + COL_MEAL_ID + ") ON DELETE CASCADE)";
+
+        db.execSQL(sql);
+    }
+
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+
+        // 1. Table users
+        String sqlUsers = "CREATE TABLE " + TABLE_USERS + " (" +
+                COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_NOM + " TEXT NOT NULL, " +
+                COL_PRENOM + " TEXT NOT NULL, " +
+                COL_EMAIL + " TEXT NOT NULL UNIQUE, " +
+                COL_PASSWORD + " TEXT NOT NULL)";
+
+        db.execSQL(sqlUsers);
+
+        // 2. Table settings
+        String sqlSettings = "CREATE TABLE " + TABLE_SETTINGS + " (" +
+                COL_SETTING_KEY + " TEXT NOT NULL, " +
+                COL_SETTING_USER + " TEXT NOT NULL DEFAULT 'global', " +
+                COL_SETTING_VALUE + " TEXT, " +
+                "PRIMARY KEY(" + COL_SETTING_KEY + ", " +
+                COL_SETTING_USER + "))";
+
+        db.execSQL(sqlSettings);
+
+        // 3. Table subjects
+        String sqlSubjects = "CREATE TABLE " + TABLE_SUBJECTS + " (" +
+                COL_SUBJECTS_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_NAME + " TEXT NOT NULL, " +
+                COL_CODE + " TEXT NOT NULL, " +
+                COL_TEACHER + " TEXT, " +
+                COL_DESCRIPTION + " TEXT, " +
+                COL_USER_ID + " INTEGER NOT NULL, " +
+                "FOREIGN KEY(" + COL_USER_ID + ") REFERENCES " +
+                TABLE_USERS + "(" + COL_ID + "))";
+
+        db.execSQL(sqlSubjects);
+
+        // 4. Table meals
+        createMealsTable(db);
+
+        // 5. Table recipe ingredients
+        createRecipeIngredientsTable(db);
+
+        // 6. Table cart
+        createCartTable(db);
+
+        // 7. Table user_orders
+        createOrdersTable(db);
+
+        // 8. Table order_items
+        createOrderItemsTable(db);
+    }
+
+
+    // Create meals table
+    private void createMealsTable(SQLiteDatabase db) {
+
+        String sqlMeals = "CREATE TABLE IF NOT EXISTS " + TABLE_MEALS + " (" +
+                COL_MEAL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_MEAL_NAME + " TEXT, " +
+                COL_MEAL_PRICE + " REAL, " +
+                COL_MEAL_RATING + " REAL, " +
+                COL_MEAL_IMAGE + " TEXT, " +
+                COL_MEAL_INGREDIENTS + " TEXT, " +
+                COL_MEAL_DIET + " TEXT, " +
+                COL_CALORIES + " INTEGER DEFAULT 1284, " +
+                COL_FAT_PERCENT + " INTEGER DEFAULT 29, " +
+                COL_PROTEIN_PERCENT + " INTEGER DEFAULT 65, " +
+                COL_CARB_PERCENT + " INTEGER DEFAULT 85, " +
+                COL_MEAL_FOR_SALE + " INTEGER NOT NULL DEFAULT 1, " +
+                COL_MEAL_HAS_RECIPE + " INTEGER NOT NULL DEFAULT 0, " +
+                COL_MEAL_SERVINGS + " INTEGER NOT NULL DEFAULT 2)";
+
+        db.execSQL(sqlMeals);
+    }
+
+
+    // Create cart table
+    private void createCartTable(SQLiteDatabase db) {
+
+        String sqlCart = "CREATE TABLE IF NOT EXISTS " + TABLE_CART + " (" +
+                COL_CART_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_CART_USER + " TEXT NOT NULL, " +
+                COL_CART_MEAL_ID + " INTEGER DEFAULT 0, " +
+                COL_CART_MEAL_NAME + " TEXT NOT NULL, " +
+                COL_CART_PRICE + " REAL NOT NULL DEFAULT 0, " +
+                COL_CART_IMAGE + " TEXT, " +
+                COL_CART_QUANTITY + " INTEGER NOT NULL DEFAULT 1, " +
+                COL_CART_IS_INGREDIENT + " INTEGER DEFAULT 0, " +
+                COL_CART_INGREDIENT_NAME + " TEXT, " +
+                COL_CART_INGREDIENT_QTY + " REAL DEFAULT 0, " +
+                COL_CART_UNIT + " TEXT)";
+
+        db.execSQL(sqlCart);
+    }
+
+
+    // Create orders table
+    private void createOrdersTable(SQLiteDatabase db) {
+
+        String sqlOrders = "CREATE TABLE IF NOT EXISTS " +
+                TABLE_USER_ORDERS + " (" +
+                COL_ORDER_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_ORDER_USER + " TEXT NOT NULL, " +
+                COL_ORDER_DATE + " TEXT NOT NULL, " +
+                COL_ORDER_TOTAL + " REAL NOT NULL, " +
+                COL_ORDER_STATUS + " TEXT NOT NULL DEFAULT 'Pending', " +
+                "FOREIGN KEY(" + COL_ORDER_USER + ") REFERENCES " +
+                TABLE_USERS + "(" + COL_EMAIL + "))";
+
+        db.execSQL(sqlOrders);
+    }
+
+
+    // Create order items table
+    private void createOrderItemsTable(SQLiteDatabase db) {
+
+        String sqlOrderItems = "CREATE TABLE IF NOT EXISTS " +
+                TABLE_ORDER_ITEMS + " (" +
+                COL_ORDER_ITEM_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_ORDER_ITEM_ORDER_ID + " INTEGER NOT NULL, " +
+                COL_ORDER_ITEM_MEAL_ID + " INTEGER NOT NULL, " +
+                COL_ORDER_ITEM_QUANTITY + " INTEGER NOT NULL, " +
+                COL_ORDER_ITEM_PRICE + " REAL NOT NULL, " +
+                "FOREIGN KEY(" + COL_ORDER_ITEM_ORDER_ID + ") REFERENCES " +
+                TABLE_USER_ORDERS + "(" + COL_ORDER_ID + ") ON DELETE CASCADE, " +
+                "FOREIGN KEY(" + COL_ORDER_ITEM_MEAL_ID + ") REFERENCES " +
+                TABLE_MEALS + "(" + COL_MEAL_ID + "))";
+
+        db.execSQL(sqlOrderItems);
+    }
+
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+
+        // Version 1 -> Version 2: Create subjects table
+        if (oldVersion < 2) {
+
+            String sqlSubjects = "CREATE TABLE IF NOT EXISTS " +
+                    TABLE_SUBJECTS + " (" +
+                    COL_SUBJECTS_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    COL_NAME + " TEXT NOT NULL, " +
+                    COL_CODE + " TEXT NOT NULL, " +
+                    COL_TEACHER + " TEXT, " +
+                    COL_DESCRIPTION + " TEXT, " +
+                    COL_USER_ID + " INTEGER NOT NULL, " +
+                    "FOREIGN KEY(" + COL_USER_ID + ") REFERENCES " +
+                    TABLE_USERS + "(" + COL_ID + "))";
+
+            db.execSQL(sqlSubjects);
+        }
+
+        // Version 2 -> Version 3: Create settings table
+        if (oldVersion < 3) {
+
+            String sqlSettings = "CREATE TABLE IF NOT EXISTS " +
+                    TABLE_SETTINGS + " (" +
+                    COL_SETTING_KEY + " TEXT PRIMARY KEY, " +
+                    COL_SETTING_VALUE + " TEXT)";
+
+            db.execSQL(sqlSettings);
+        }
+
+        // Version 3 -> Version 4: Add user_email column
+        if (oldVersion < 4) {
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_SETTINGS +
+                        " ADD COLUMN " + COL_SETTING_USER +
+                        " TEXT NOT NULL DEFAULT 'global'");
+            } catch (Exception ignored) {
+            }
+        }
+
+        // Version 4 -> Version 5: Create meals table
+        if (oldVersion < 5) {
+            createMealsTable(db);
+        }
+
+        // Version 5 -> Version 6: Create cart table
+        if (oldVersion < 6) {
+            createCartTable(db);
+        }
+
+        // Version 7 -> Version 8: Add nutrition columns
+        if (oldVersion < 8) {
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_CALORIES +
+                        " INTEGER DEFAULT 1284");
+            } catch (Exception ignored) {
+            }
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_FAT_PERCENT +
+                        " INTEGER DEFAULT 29");
+            } catch (Exception ignored) {
+            }
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_PROTEIN_PERCENT +
+                        " INTEGER DEFAULT 65");
+            } catch (Exception ignored) {
+            }
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_CARB_PERCENT +
+                        " INTEGER DEFAULT 85");
+            } catch (Exception ignored) {
+            }
+        }
+
+        // Version 8 -> Version 9: Create orders tables
+        if (oldVersion < 9) {
+            createOrdersTable(db);
+            createOrderItemsTable(db);
+        }
+
+        // Version 9 -> Version 10: Add meal_id to cart table
+        if (oldVersion < 10) {
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_CART +
+                        " ADD COLUMN " + COL_CART_MEAL_ID +
+                        " INTEGER DEFAULT 0");
+            } catch (Exception ignored) {
+            }
+        }
+
+        // Version 11 -> Version 12: Add meal type columns
+        if (oldVersion < 12) {
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_MEAL_FOR_SALE +
+                        " INTEGER NOT NULL DEFAULT 1");
+            } catch (Exception ignored) {
+            }
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_MEAL_HAS_RECIPE +
+                        " INTEGER NOT NULL DEFAULT 0");
+            } catch (Exception ignored) {
+            }
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_MEAL_SERVINGS +
+                        " INTEGER NOT NULL DEFAULT 2");
+            } catch (Exception ignored) {
+            }
+        }
+
+        // Version 14 -> Version 15: Ensure recipe ingredients table exists
+        if (oldVersion < 15) {
+            createRecipeIngredientsTable(db);
+        }
+
+        // Version 15 -> Version 16: Add recipe ingredient cart columns
+        if (oldVersion < 16) {
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_CART + " ADD COLUMN " + COL_CART_IS_INGREDIENT + " INTEGER DEFAULT 0");
+            } catch (Exception ignored) {}
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_CART + " ADD COLUMN " + COL_CART_INGREDIENT_NAME + " TEXT");
+            } catch (Exception ignored) {}
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_CART + " ADD COLUMN " + COL_CART_INGREDIENT_QTY + " REAL DEFAULT 0");
+            } catch (Exception ignored) {}
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_CART + " ADD COLUMN " + COL_CART_UNIT + " TEXT");
+            } catch (Exception ignored) {}
+        }
+    }
+}

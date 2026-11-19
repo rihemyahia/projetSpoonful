@@ -23,7 +23,14 @@
         android:clipToPadding="false"
         android:paddingHorizontal="16dp"
         android:paddingBottom="12dp" />
-
+    <Button
+        android:id="@+id/btnCheckout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="Order Selected Items"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#244D36" />
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"

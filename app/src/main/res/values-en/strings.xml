@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Application -->
+    <string name="recipe_header_title">Recipes</string>
+    <string name="recipe_header_subtitle">Discover and explore delicious recipes</string>
     <string name="app_name">StudentHub</string>
     <string name="app_tagline">StudentHub</string>
     <string name="meal_price">%1$.0f DT</string>
@@ -28,11 +30,13 @@
 
     <!-- Register -->
     <string name="register_title">Create an account</string>
+    <string name="register_subtitle">Sign up to continue</string>
     <string name="register_nom_label">Last name</string>
     <string name="register_prenom_label">First name</string>
     <string name="register_confirm_label">Confirm password</string>
     <string name="register_button">Sign up</string>
     <string name="register_already_account">I already have an account</string>
+    <string name="register_login_action">Sign in</string>
 
     <!-- Home -->
     <string name="home_bienvenue">Welcome, %1$s!</string>

@@ -10,6 +10,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.spoonful.Model.User;
+import com.example.spoonful.persistance.UserPersistant;
+
 public class RegisterActivity extends AppCompatActivity {
     private UserPersistant userPersistant;
     private EditText etNom, etPrenom, etEmail, etPassword, etConfirm;

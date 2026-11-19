@@ -11,6 +11,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.spoonful.Model.User;
+import com.example.spoonful.persistance.UserPersistant;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputLayout;
@@ -120,7 +122,7 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        if (!user.getPassword().equals(password)) {
+        if (!PasswordUtils.verifyPassword(password, user.getPassword())){
             if (progress != null) progress.setVisibility(View.GONE);
             if (tilPassword != null) tilPassword.setError(getString(R.string.msg_connexion_ko));
             return;
@@ -132,7 +134,15 @@ public class LoginActivity extends AppCompatActivity {
 
         Toast.makeText(this, R.string.msg_connexion_ok, Toast.LENGTH_SHORT).show();
 
-        Intent intent = new Intent(LoginActivity.this, HomeActivity.class);
+        String address = userPersistant.getUserAddress(user.getEmail());
+        boolean onboardingDone = userPersistant.isOnboardingDone();
+
+        Intent intent;
+        if (address == null || address.isEmpty() || !onboardingDone) {
+            intent = new Intent(LoginActivity.this, LocationActivity.class);
+        } else {
+            intent = new Intent(LoginActivity.this, HomeActivity.class);
+        }
         intent.putExtra("prenom", user.getPrenom());
         intent.putExtra("email", user.getEmail());
         startActivity(intent);

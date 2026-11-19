@@ -8,6 +8,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.spoonful.persistance.UserPersistant;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.HashSet;

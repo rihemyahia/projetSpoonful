@@ -8,6 +8,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.spoonful.persistance.UserPersistant;
 import com.google.android.material.button.MaterialButton;
 
 public class LocationActivity extends AppCompatActivity {

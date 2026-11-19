@@ -9,7 +9,7 @@
     <item
         android:id="@+id/nav_search"
         android:icon="@drawable/ic_search"
-        android:title="Search" />
+        android:title="recipe" />
 
     <item
         android:id="@+id/nav_cart"
@@ -21,5 +21,8 @@
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
         android:title="Profile" />
-
+    <item
+        android:id="@+id/nav_orders"
+        android:icon="@drawable/ic_cart"
+        android:title="Orders" />
 </menu>

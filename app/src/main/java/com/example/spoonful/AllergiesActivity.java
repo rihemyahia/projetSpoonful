@@ -4,10 +4,10 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.spoonful.persistance.UserPersistant;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.HashSet;

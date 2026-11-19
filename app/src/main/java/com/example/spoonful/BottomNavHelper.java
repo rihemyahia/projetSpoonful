@@ -39,6 +39,14 @@ public class BottomNavHelper {
                 }
                 return true;
             } else if (id == R.id.nav_search) {
+                Intent intent = new Intent(activity, RecipeActivity.class);
+                intent.putExtra("email", email);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                activity.startActivity(intent);
+                if (!(activity instanceof CartActivity)) {
+                    activity.finish();
+                }
+
                 Toast.makeText(activity, "Search clicked", Toast.LENGTH_SHORT).show();
                 return true;
             } else if (id == R.id.nav_profile) {

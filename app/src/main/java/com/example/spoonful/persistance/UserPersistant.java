@@ -1,9 +1,12 @@
-package com.example.spoonful;
+package com.example.spoonful.persistance;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+
+import com.example.spoonful.Model.User;
+import com.example.spoonful.PasswordUtils;
 
 public class UserPersistant {
 
@@ -145,8 +148,10 @@ public class UserPersistant {
         cv.put(DatabaseHelper.COL_NOM, user.getNom());
         cv.put(DatabaseHelper.COL_PRENOM, user.getPrenom());
         cv.put(DatabaseHelper.COL_EMAIL, user.getEmail());
-        cv.put(DatabaseHelper.COL_PASSWORD, user.getPassword());
+        String hashedPassword =
+                PasswordUtils.hashPassword(user.getPassword());
 
+        cv.put(DatabaseHelper.COL_PASSWORD, hashedPassword);
         SQLiteDatabase db = dbHelper.getWritableDatabase();
 
         long id = db.insert(DatabaseHelper.TABLE_USERS, null, cv);

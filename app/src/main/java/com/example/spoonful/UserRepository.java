@@ -1,5 +1,7 @@
 package com.example.spoonful;
 
+import com.example.spoonful.Model.User;
+
 import java.util.ArrayList;
 
 public class UserRepository {

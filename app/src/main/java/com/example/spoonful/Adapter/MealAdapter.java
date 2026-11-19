@@ -1,5 +1,4 @@
-
-package com.example.spoonful;
+package com.example.spoonful.Adapter;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -13,12 +12,22 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.spoonful.MealDetailsActivity;
+import com.example.spoonful.Model.Meal;
+import com.example.spoonful.R;
+
 import java.util.List;
 
 public class MealAdapter extends RecyclerView.Adapter<MealAdapter.VH> {
-    private final String email;
+
     private final List<Meal> meals;
-    private final List<String> warnings;
+    private final List<String> warnings; // same order as meals, null = safe
+    private String email;
+
+    public MealAdapter(List<Meal> meals, List<String> warnings) {
+        this.meals = meals;
+        this.warnings = warnings;
+    }
 
     public MealAdapter(List<Meal> meals, List<String> warnings, String email) {
         this.meals = meals;
@@ -47,7 +56,7 @@ public class MealAdapter extends RecyclerView.Adapter<MealAdapter.VH> {
                 .inflate(R.layout.item_meal, parent, false));
     }
 
-    @SuppressLint("DiscouragedApi")
+    @SuppressLint("DiscouragedApi") // image names come from the database
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         Context ctx = h.itemView.getContext();
@@ -75,6 +84,7 @@ public class MealAdapter extends RecyclerView.Adapter<MealAdapter.VH> {
         h.itemView.setOnClickListener(v -> {
             Intent intent = new Intent(ctx, MealDetailsActivity.class);
             intent.putExtra("email", email);
+            intent.putExtra("meal_id", meal.getId());
             intent.putExtra("meal_name", meal.getName());
             intent.putExtra("meal_price", meal.getPrice());
             intent.putExtra("meal_rating", meal.getRating());
@@ -82,6 +92,13 @@ public class MealAdapter extends RecyclerView.Adapter<MealAdapter.VH> {
             intent.putExtra("meal_ingredients", meal.getIngredients());
             intent.putExtra("meal_diet", meal.getDietType());
             intent.putExtra("meal_warning", warning);
+            intent.putExtra("meal_calories", meal.getCalories());
+            intent.putExtra("meal_fat", meal.getFatPercent());
+            intent.putExtra("meal_protein", meal.getProteinPercent());
+            intent.putExtra("meal_carb", meal.getCarbPercent());
+            intent.putExtra("for_sale", meal.isForSale());
+            intent.putExtra("has_recipe", meal.hasRecipe());
+            intent.putExtra("original_servings", meal.getOriginalServings());
 
             ctx.startActivity(intent);
         });
