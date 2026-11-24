@@ -67,52 +67,65 @@ public class CartPersistant {
     // Add a recipe ingredient to the user's cart (grouping by recipe / mealName)
     public void addIngredientToCart(String email, int mealId, String mealName,
                                    String ingredientName, double qty, String unit,
-                                   String imageName) {
+                                   double price, String imageName) {
 
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-
-        Cursor cursor = db.query(
-                DatabaseHelper.TABLE_CART,
-                new String[]{DatabaseHelper.COL_CART_ID, DatabaseHelper.COL_CART_INGREDIENT_QTY},
-                DatabaseHelper.COL_CART_USER + " = ? AND " +
-                        DatabaseHelper.COL_CART_MEAL_ID + " = ? AND " +
-                        DatabaseHelper.COL_CART_INGREDIENT_NAME + " = ? AND " +
-                        DatabaseHelper.COL_CART_IS_INGREDIENT + " = 1",
-                new String[]{email, String.valueOf(mealId), ingredientName},
-                null, null, null
-        );
-
-        if (cursor.moveToFirst()) {
-            int existingId = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CART_ID));
-            double existingQty = cursor.getDouble(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CART_INGREDIENT_QTY));
-            cursor.close();
-
-            ContentValues values = new ContentValues();
-            values.put(DatabaseHelper.COL_CART_INGREDIENT_QTY, existingQty + qty);
-            db.update(
-                    DatabaseHelper.TABLE_CART,
-                    values,
-                    DatabaseHelper.COL_CART_ID + " = ?",
-                    new String[]{String.valueOf(existingId)}
-            );
-        } else {
-            cursor.close();
-            ContentValues values = new ContentValues();
-            values.put(DatabaseHelper.COL_CART_USER, email);
-            values.put(DatabaseHelper.COL_CART_MEAL_ID, mealId);
-            values.put(DatabaseHelper.COL_CART_MEAL_NAME, mealName);
-            values.put(DatabaseHelper.COL_CART_PRICE, 0.0);
-            values.put(DatabaseHelper.COL_CART_IMAGE, imageName);
-            values.put(DatabaseHelper.COL_CART_QUANTITY, 1);
-            values.put(DatabaseHelper.COL_CART_IS_INGREDIENT, 1);
-            values.put(DatabaseHelper.COL_CART_INGREDIENT_NAME, ingredientName);
-            values.put(DatabaseHelper.COL_CART_INGREDIENT_QTY, qty);
-            values.put(DatabaseHelper.COL_CART_UNIT, unit);
-
-            db.insert(DatabaseHelper.TABLE_CART, null, values);
+        if (email == null || email.trim().isEmpty()) {
+            email = "global";
         }
+        if (mealName == null) mealName = "Recipe";
+        if (ingredientName == null) ingredientName = "Ingredient";
+        if (imageName == null) imageName = "ic_logo";
 
-        db.close();
+        try {
+            SQLiteDatabase db = dbHelper.getWritableDatabase();
+
+            Cursor cursor = db.query(
+                    DatabaseHelper.TABLE_CART,
+                    new String[]{DatabaseHelper.COL_CART_ID, DatabaseHelper.COL_CART_INGREDIENT_QTY, DatabaseHelper.COL_CART_PRICE},
+                    DatabaseHelper.COL_CART_USER + " = ? AND " +
+                            DatabaseHelper.COL_CART_MEAL_ID + " = ? AND " +
+                            DatabaseHelper.COL_CART_INGREDIENT_NAME + " = ? AND " +
+                            DatabaseHelper.COL_CART_IS_INGREDIENT + " = 1",
+                    new String[]{email, String.valueOf(mealId), ingredientName},
+                    null, null, null
+            );
+
+            if (cursor.moveToFirst()) {
+                int existingId = cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CART_ID));
+                double existingQty = cursor.getDouble(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CART_INGREDIENT_QTY));
+                double existingPrice = cursor.getDouble(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_CART_PRICE));
+                cursor.close();
+
+                ContentValues values = new ContentValues();
+                values.put(DatabaseHelper.COL_CART_INGREDIENT_QTY, existingQty + qty);
+                values.put(DatabaseHelper.COL_CART_PRICE, existingPrice + price);
+                db.update(
+                        DatabaseHelper.TABLE_CART,
+                        values,
+                        DatabaseHelper.COL_CART_ID + " = ?",
+                        new String[]{String.valueOf(existingId)}
+                );
+            } else {
+                cursor.close();
+                ContentValues values = new ContentValues();
+                values.put(DatabaseHelper.COL_CART_USER, email);
+                values.put(DatabaseHelper.COL_CART_MEAL_ID, mealId);
+                values.put(DatabaseHelper.COL_CART_MEAL_NAME, mealName);
+                values.put(DatabaseHelper.COL_CART_PRICE, price);
+                values.put(DatabaseHelper.COL_CART_IMAGE, imageName);
+                values.put(DatabaseHelper.COL_CART_QUANTITY, 1);
+                values.put(DatabaseHelper.COL_CART_IS_INGREDIENT, 1);
+                values.put(DatabaseHelper.COL_CART_INGREDIENT_NAME, ingredientName);
+                values.put(DatabaseHelper.COL_CART_INGREDIENT_QTY, qty);
+                values.put(DatabaseHelper.COL_CART_UNIT, unit != null ? unit : "");
+
+                db.insert(DatabaseHelper.TABLE_CART, null, values);
+            }
+
+            db.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     // Get all cart items belonging to one user

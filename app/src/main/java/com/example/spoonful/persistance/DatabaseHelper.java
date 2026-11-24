@@ -1,3 +1,4 @@
+
 package com.example.spoonful.persistance;
 
 import android.content.Context;
@@ -8,7 +9,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // Database
     public static final String DB_NAME = "gestion_comptes.db";
-    public static final int DB_VERSION = 16;
+    public static final int DB_VERSION = 18;
 
     // Tables
     public static final String TABLE_RECIPE_INGREDIENTS = "recipe_ingredients";
@@ -19,6 +20,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String TABLE_MEALS = "meals";
     public static final String TABLE_USER_ORDERS = "user_orders";
     public static final String TABLE_ORDER_ITEMS = "order_items";
+    public static final String TABLE_ORDER_INGREDIENTS = "order_ingredients";
 
     // Recipe ingredients columns
     public static final String COL_RECIPE_INGREDIENT_ID = "id";
@@ -26,6 +28,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_RECIPE_INGREDIENT_NAME = "name";
     public static final String COL_RECIPE_INGREDIENT_QUANTITY = "quantity";
     public static final String COL_RECIPE_INGREDIENT_UNIT = "unit";
+    public static final String COL_RECIPE_INGREDIENT_PRICE = "price";
 
     // General columns
     public static final String COL_ID = "id";
@@ -96,6 +99,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_ORDER_ITEM_QUANTITY = "quantity";
     public static final String COL_ORDER_ITEM_PRICE = "unit_price";
 
+    // Order ingredients columns
+    public static final String COL_ORDER_INGREDIENT_ID = "id";
+    public static final String COL_ORDER_INGREDIENT_ORDER_ID = "order_id";
+    public static final String COL_ORDER_INGREDIENT_MEAL_ID = "meal_id";
+    public static final String COL_ORDER_INGREDIENT_MEAL_NAME = "meal_name";
+    public static final String COL_ORDER_INGREDIENT_NAME = "ingredient_name";
+    public static final String COL_ORDER_INGREDIENT_QUANTITY = "quantity";
+    public static final String COL_ORDER_INGREDIENT_UNIT = "unit";
+    public static final String COL_ORDER_INGREDIENT_PRICE = "price";
+
 
     public DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
@@ -120,6 +133,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COL_RECIPE_INGREDIENT_NAME + " TEXT NOT NULL, " +
                 COL_RECIPE_INGREDIENT_QUANTITY + " REAL NOT NULL, " +
                 COL_RECIPE_INGREDIENT_UNIT + " TEXT NOT NULL, " +
+                COL_RECIPE_INGREDIENT_PRICE + " REAL DEFAULT 0.0, " +
                 "FOREIGN KEY(" + COL_RECIPE_INGREDIENT_MEAL_ID + ") REFERENCES " +
                 TABLE_MEALS + "(" + COL_MEAL_ID + ") ON DELETE CASCADE)";
 
@@ -177,6 +191,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         // 8. Table order_items
         createOrderItemsTable(db);
+
+        // 9. Table order ingredients
+        createOrderIngredientsTable(db);
     }
 
 
@@ -256,6 +273,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 TABLE_MEALS + "(" + COL_MEAL_ID + "))";
 
         db.execSQL(sqlOrderItems);
+    }
+
+
+    // Create order ingredients table
+    private void createOrderIngredientsTable(SQLiteDatabase db) {
+
+        String sql = "CREATE TABLE IF NOT EXISTS " +
+                TABLE_ORDER_INGREDIENTS + " (" +
+                COL_ORDER_INGREDIENT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_ORDER_INGREDIENT_ORDER_ID + " INTEGER NOT NULL, " +
+                COL_ORDER_INGREDIENT_MEAL_ID + " INTEGER NOT NULL, " +
+                COL_ORDER_INGREDIENT_MEAL_NAME + " TEXT NOT NULL, " +
+                COL_ORDER_INGREDIENT_NAME + " TEXT NOT NULL, " +
+                COL_ORDER_INGREDIENT_QUANTITY + " REAL NOT NULL, " +
+                COL_ORDER_INGREDIENT_UNIT + " TEXT NOT NULL, " +
+                COL_ORDER_INGREDIENT_PRICE + " REAL NOT NULL, " +
+                "FOREIGN KEY(" + COL_ORDER_INGREDIENT_ORDER_ID + ") REFERENCES " +
+                TABLE_USER_ORDERS + "(" + COL_ORDER_ID + ") ON DELETE CASCADE)";
+
+        db.execSQL(sql);
     }
 
 
@@ -392,18 +429,50 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         // Version 15 -> Version 16: Add recipe ingredient cart columns
         if (oldVersion < 16) {
+
             try {
-                db.execSQL("ALTER TABLE " + TABLE_CART + " ADD COLUMN " + COL_CART_IS_INGREDIENT + " INTEGER DEFAULT 0");
-            } catch (Exception ignored) {}
+                db.execSQL("ALTER TABLE " + TABLE_CART +
+                        " ADD COLUMN " + COL_CART_IS_INGREDIENT +
+                        " INTEGER DEFAULT 0");
+            } catch (Exception ignored) {
+            }
+
             try {
-                db.execSQL("ALTER TABLE " + TABLE_CART + " ADD COLUMN " + COL_CART_INGREDIENT_NAME + " TEXT");
-            } catch (Exception ignored) {}
+                db.execSQL("ALTER TABLE " + TABLE_CART +
+                        " ADD COLUMN " + COL_CART_INGREDIENT_NAME +
+                        " TEXT");
+            } catch (Exception ignored) {
+            }
+
             try {
-                db.execSQL("ALTER TABLE " + TABLE_CART + " ADD COLUMN " + COL_CART_INGREDIENT_QTY + " REAL DEFAULT 0");
-            } catch (Exception ignored) {}
+                db.execSQL("ALTER TABLE " + TABLE_CART +
+                        " ADD COLUMN " + COL_CART_INGREDIENT_QTY +
+                        " REAL DEFAULT 0");
+            } catch (Exception ignored) {
+            }
+
             try {
-                db.execSQL("ALTER TABLE " + TABLE_CART + " ADD COLUMN " + COL_CART_UNIT + " TEXT");
-            } catch (Exception ignored) {}
+                db.execSQL("ALTER TABLE " + TABLE_CART +
+                        " ADD COLUMN " + COL_CART_UNIT +
+                        " TEXT");
+            } catch (Exception ignored) {
+            }
+        }
+
+        // Version 16 -> Version 17: Add price to recipe_ingredients table
+        if (oldVersion < 17) {
+
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_RECIPE_INGREDIENTS +
+                        " ADD COLUMN " + COL_RECIPE_INGREDIENT_PRICE +
+                        " REAL DEFAULT 0.0");
+            } catch (Exception ignored) {
+            }
+        }
+
+        // Version 17 -> Version 18: Create order ingredients table
+        if (oldVersion < 18) {
+            createOrderIngredientsTable(db);
         }
     }
 }

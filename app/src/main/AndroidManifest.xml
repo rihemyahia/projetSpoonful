@@ -88,18 +88,18 @@
             android:name=".OrderHistoryActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".RecipeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".RecipeDetailsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
-
+        <activity
+            android:name=".OrderDetailsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

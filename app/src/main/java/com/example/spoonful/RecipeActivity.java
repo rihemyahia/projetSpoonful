@@ -1,4 +1,3 @@
-
 package com.example.spoonful;
 
 import android.os.Bundle;
@@ -11,12 +10,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.spoonful.Adapter.RecipeAdapter;
 import com.example.spoonful.Model.Meal;
 import com.example.spoonful.persistance.MealPersistant;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class RecipeActivity extends AppCompatActivity {
 
+    private String email;
     private RecyclerView rvRecipes;
     private MealPersistant mealPersistant;
     private RecipeAdapter recipeAdapter;
@@ -27,13 +28,31 @@ public class RecipeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_recipe);
 
         rvRecipes = findViewById(R.id.rvRecipes);
-
-        rvRecipes.setLayoutManager(new LinearLayoutManager(this));
+        if (rvRecipes != null) {
+            rvRecipes.setLayoutManager(new LinearLayoutManager(this));
+        }
 
         mealPersistant = new MealPersistant(this);
-
-        // Insert sample meals and recipe data if necessary
         mealPersistant.insertSampleMealsIfEmpty();
+
+        email = getIntent().getStringExtra("email");
+        if (email == null || email.isEmpty()) {
+            email = new SessionManager(this).getEmail();
+        }
+
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
+        if (bottomNav == null) {
+            bottomNav = findViewById(R.id.bottomNavigation);
+        }
+
+        if (bottomNav != null) {
+            BottomNavHelper.setupBottomNav(
+                    this,
+                    bottomNav,
+                    R.id.nav_recipe,
+                    email
+            );
+        }
 
         loadRecipes();
     }
@@ -59,6 +78,8 @@ public class RecipeActivity extends AppCompatActivity {
         }
 
         recipeAdapter = new RecipeAdapter(this, recipes);
-        rvRecipes.setAdapter(recipeAdapter);
+        if (rvRecipes != null) {
+            rvRecipes.setAdapter(recipeAdapter);
+        }
     }
 }

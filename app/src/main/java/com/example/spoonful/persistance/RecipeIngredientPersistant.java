@@ -1,4 +1,3 @@
-
 package com.example.spoonful.persistance;
 
 import android.content.ContentValues;
@@ -32,6 +31,7 @@ public class RecipeIngredientPersistant {
         values.put("name", ingredient.getName());
         values.put("quantity", ingredient.getQuantity());
         values.put("unit", ingredient.getUnit());
+        values.put("price", ingredient.getPrice());
 
         long result = db.insert("recipe_ingredients", null, values);
 
@@ -45,6 +45,10 @@ public class RecipeIngredientPersistant {
     public List<RecipeIngredient> getIngredientsByMeal(Meal meal) {
 
         List<RecipeIngredient> ingredientList = new ArrayList<>();
+
+        if (meal == null) {
+            return ingredientList;
+        }
 
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
@@ -73,12 +77,29 @@ public class RecipeIngredientPersistant {
                         cursor.getColumnIndexOrThrow("unit")
                 );
 
+                double price = 0.0;
+                try {
+                    price = cursor.getDouble(cursor.getColumnIndexOrThrow("price"));
+                } catch (Exception ignored) {}
+
+                if (price <= 0.0) {
+                    price = getDefaultPriceForIngredient(name);
+                    try {
+                        ContentValues cv = new ContentValues();
+                        cv.put("price", price);
+                        SQLiteDatabase writeDb = dbHelper.getWritableDatabase();
+                        writeDb.update("recipe_ingredients", cv, "id = ?", new String[]{String.valueOf(id)});
+                        writeDb.close();
+                    } catch (Exception ignored) {}
+                }
+
                 RecipeIngredient ingredient = new RecipeIngredient(
                         id,
                         meal,
                         name,
                         quantity,
-                        unit
+                        unit,
+                        price
                 );
 
                 ingredientList.add(ingredient);
@@ -90,6 +111,18 @@ public class RecipeIngredientPersistant {
         db.close();
 
         return ingredientList;
+    }
+
+    private double getDefaultPriceForIngredient(String name) {
+        if (name == null) return 2.00;
+        String lower = name.toLowerCase();
+        if (lower.contains("chicken") || lower.contains("meat") || lower.contains("beef")) return 7.50;
+        if (lower.contains("cheese") || lower.contains("parmesan") || lower.contains("feta")) return 4.00;
+        if (lower.contains("rice") || lower.contains("quinoa") || lower.contains("pasta")) return 3.50;
+        if (lower.contains("mushroom") || lower.contains("avocado") || lower.contains("cream")) return 3.00;
+        if (lower.contains("butter") || lower.contains("oil") || lower.contains("sauce")) return 2.00;
+        if (lower.contains("egg") || lower.contains("tomato") || lower.contains("yogurt")) return 1.50;
+        return 2.50;
     }
 
 

@@ -133,7 +133,8 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         Toast.makeText(this, R.string.msg_connexion_ok, Toast.LENGTH_SHORT).show();
-
+        SessionManager sessionManager = new SessionManager(this);
+        sessionManager.createSession(email);
         String address = userPersistant.getUserAddress(user.getEmail());
         boolean onboardingDone = userPersistant.isOnboardingDone();
 

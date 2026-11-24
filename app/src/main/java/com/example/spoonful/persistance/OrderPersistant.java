@@ -1,4 +1,3 @@
-
 package com.example.spoonful.persistance;
 
 import android.content.ContentValues;
@@ -8,13 +7,13 @@ import android.database.sqlite.SQLiteDatabase;
 
 import com.example.spoonful.Model.Order;
 import com.example.spoonful.Model.OrderItem;
+import com.example.spoonful.Model.CartItem;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-
 
 public class OrderPersistant {
 
@@ -24,11 +23,25 @@ public class OrderPersistant {
         dbHelper = new DatabaseHelper(context);
     }
 
-    // Insert an order and all its items
-    // Returns the order ID if successful, -1 otherwise
+
+    // Insert an order containing only normal meals
     public long insertOrder(String email, List<OrderItem> items) {
 
-        if (items == null || items.isEmpty()) {
+        return insertOrder(email, items, new ArrayList<CartItem>());
+    }
+
+
+    // Insert an order containing meals and recipe ingredients
+    // Returns the order ID if successful, -1 otherwise
+    public long insertOrder(
+            String email,
+            List<OrderItem> items,
+            List<CartItem> ingredients) {
+
+        boolean hasMeals = items != null && !items.isEmpty();
+        boolean hasIngredients = ingredients != null && !ingredients.isEmpty();
+
+        if (!hasMeals && !hasIngredients) {
             return -1;
         }
 
@@ -40,11 +53,26 @@ public class OrderPersistant {
 
         try {
 
+            // 1. Calculate the complete order total
             double totalPrice = 0;
 
-            for (OrderItem item : items) {
-                totalPrice += item.getQuantity() * item.getUnitPrice();
+            // Normal meal prices
+            if (items != null) {
+                for (OrderItem item : items) {
+                    totalPrice += item.getQuantity() * item.getUnitPrice();
+                }
             }
+
+            // Ingredient prices
+            if (ingredients != null) {
+                for (CartItem ingredient : ingredients) {
+                    totalPrice += ingredient.getPrice();
+                }
+            }
+
+
+            // 2. Ensure user email exists in users table to satisfy foreign key constraint
+            String targetEmail = getValidUserEmail(db, email);
 
             String date = new SimpleDateFormat(
                     "yyyy-MM-dd HH:mm:ss",
@@ -53,7 +81,7 @@ public class OrderPersistant {
 
             ContentValues orderValues = new ContentValues();
 
-            orderValues.put("user_email", email);
+            orderValues.put("user_email", targetEmail);
             orderValues.put("order_date", date);
             orderValues.put("total_price", totalPrice);
             orderValues.put("status", "Pending");
@@ -61,25 +89,82 @@ public class OrderPersistant {
             orderId = db.insert("user_orders", null, orderValues);
 
             if (orderId == -1) {
-                return -1;
+                throw new Exception("Error inserting order");
             }
 
-            for (OrderItem item : items) {
 
-                ContentValues itemValues = new ContentValues();
+            // 3. Insert normal meals into order_items
+            if (items != null) {
 
-                itemValues.put("order_id", orderId);
-                itemValues.put("meal_id", item.getMealId());
-                itemValues.put("quantity", item.getQuantity());
-                itemValues.put("unit_price", item.getUnitPrice());
+                for (OrderItem item : items) {
 
-                long result = db.insert("order_items", null, itemValues);
+                    ContentValues itemValues = new ContentValues();
 
-                if (result == -1) {
-                    throw new Exception("Error inserting order item");
+                    itemValues.put("order_id", orderId);
+                    itemValues.put("meal_id", item.getMealId());
+                    itemValues.put("quantity", item.getQuantity());
+                    itemValues.put("unit_price", item.getUnitPrice());
+
+                    long result = db.insert(
+                            "order_items",
+                            null,
+                            itemValues
+                    );
+
+                    if (result == -1) {
+                        throw new Exception("Error inserting order item");
+                    }
                 }
             }
 
+
+            // 4. Insert recipe ingredients into order_ingredients
+            if (ingredients != null) {
+
+                for (CartItem ingredient : ingredients) {
+
+                    String mName = ingredient.getMealName();
+                    if (mName == null || mName.trim().isEmpty()) {
+                        mName = "Recipe";
+                    }
+
+                    String iName = ingredient.getIngredientName();
+                    if (iName == null || iName.trim().isEmpty()) {
+                        iName = ingredient.getName();
+                    }
+                    if (iName == null || iName.trim().isEmpty()) {
+                        iName = "Ingredient";
+                    }
+
+                    String iUnit = ingredient.getUnit();
+                    if (iUnit == null) {
+                        iUnit = "";
+                    }
+
+                    ContentValues ingredientValues = new ContentValues();
+
+                    ingredientValues.put("order_id", orderId);
+                    ingredientValues.put("meal_id", ingredient.getMealId());
+                    ingredientValues.put("meal_name", mName);
+                    ingredientValues.put("ingredient_name", iName);
+                    ingredientValues.put("quantity", ingredient.getIngredientQty() > 0 ? ingredient.getIngredientQty() : 1);
+                    ingredientValues.put("unit", iUnit);
+                    ingredientValues.put("price", ingredient.getPrice());
+
+                    long result = db.insert(
+                            "order_ingredients",
+                            null,
+                            ingredientValues
+                    );
+
+                    if (result == -1) {
+                        throw new Exception("Error inserting order ingredient");
+                    }
+                }
+            }
+
+
+            // 5. Confirm transaction
             db.setTransactionSuccessful();
 
         } catch (Exception e) {
@@ -88,13 +173,44 @@ public class OrderPersistant {
             orderId = -1;
 
         } finally {
+
             db.endTransaction();
         }
 
         return orderId;
     }
 
-    // Retrieve all orders belonging to one user
+    private String getValidUserEmail(SQLiteDatabase db, String userEmail) {
+        if (userEmail != null && !userEmail.trim().isEmpty()) {
+            Cursor uCursor = db.rawQuery("SELECT email FROM users WHERE email = ?", new String[]{userEmail.trim()});
+            if (uCursor.moveToFirst()) {
+                String foundEmail = uCursor.getString(0);
+                uCursor.close();
+                return foundEmail;
+            }
+            uCursor.close();
+        }
+
+        Cursor cursor = db.rawQuery("SELECT email FROM users LIMIT 1", null);
+        if (cursor.moveToFirst()) {
+            String existingEmail = cursor.getString(0);
+            cursor.close();
+            return existingEmail;
+        }
+        cursor.close();
+
+        ContentValues userValues = new ContentValues();
+        userValues.put("nom", "Guest");
+        userValues.put("prenom", "User");
+        userValues.put("email", "guest@spoonful.com");
+        userValues.put("password", "guest123");
+        db.insertWithOnConflict("users", null, userValues, SQLiteDatabase.CONFLICT_IGNORE);
+
+        return "guest@spoonful.com";
+    }
+
+
+    // Retrieve all orders
     public List<Order> getOrderHistory(String email) {
 
         List<Order> orders = new ArrayList<>();
@@ -102,12 +218,14 @@ public class OrderPersistant {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
         Cursor cursor = db.rawQuery(
-                "SELECT * FROM user_orders WHERE user_email = ? ORDER BY order_date DESC",
-                new String[]{email}
+                "SELECT * FROM user_orders ORDER BY order_date DESC",
+                null
         );
 
         if (cursor.moveToFirst()) {
+
             do {
+
                 Order order = new Order(
                         cursor.getInt(cursor.getColumnIndexOrThrow("id")),
                         cursor.getString(cursor.getColumnIndexOrThrow("user_email")),
@@ -126,7 +244,8 @@ public class OrderPersistant {
         return orders;
     }
 
-    // Retrieve the meals belonging to one order
+
+    // Retrieve the normal meals belonging to one order
     public List<OrderItem> getOrderItems(int orderId) {
 
         List<OrderItem> items = new ArrayList<>();
@@ -143,7 +262,9 @@ public class OrderPersistant {
         );
 
         if (cursor.moveToFirst()) {
+
             do {
+
                 OrderItem item = new OrderItem(
                         cursor.getInt(cursor.getColumnIndexOrThrow("order_id")),
                         cursor.getInt(cursor.getColumnIndexOrThrow("meal_id")),
@@ -161,6 +282,47 @@ public class OrderPersistant {
 
         return items;
     }
+
+
+    // Retrieve recipe ingredients belonging to one order
+    public List<CartItem> getOrderIngredients(int orderId) {
+
+        List<CartItem> ingredients = new ArrayList<>();
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM order_ingredients WHERE order_id = ?",
+                new String[]{String.valueOf(orderId)}
+        );
+
+        if (cursor.moveToFirst()) {
+
+            do {
+
+                CartItem ingredient = new CartItem(
+                        cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                        cursor.getInt(cursor.getColumnIndexOrThrow("meal_id")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("meal_name")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("ingredient_name")),
+                        cursor.getDouble(cursor.getColumnIndexOrThrow("quantity")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("unit")),
+                        cursor.getDouble(cursor.getColumnIndexOrThrow("price")),
+                        null,
+                        1,
+                        true
+                );
+
+                ingredients.add(ingredient);
+
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+
+        return ingredients;
+    }
+
 
     // Update the status of an order
     public boolean updateOrderStatus(int orderId, String status) {

@@ -33,13 +33,22 @@ public class HomeActivity extends AppCompatActivity {
         buildDayStrip();
         loadMeals();
 
+        String email = getIntent().getStringExtra("email");
+        if (email == null || email.isEmpty()) {
+            email = new SessionManager(this).getEmail();
+        }
+
+        final String userEmail = email;
         findViewById(R.id.btnEditDelivery).setOnClickListener(v ->
                 startActivity(new Intent(this, LocationActivity.class)
                         .putExtra("prenom", getIntent().getStringExtra("prenom"))
-                        .putExtra("email", getIntent().getStringExtra("email"))));
+                        .putExtra("email", userEmail)));
 
         BottomNavigationView nav = findViewById(R.id.bottomNav);
-        BottomNavHelper.setupBottomNav(this, nav, R.id.nav_home, getIntent().getStringExtra("email"));
+        if (nav == null) {
+            nav = findViewById(R.id.bottomNavigation);
+        }
+        BottomNavHelper.setupBottomNav(this, nav, R.id.nav_home, userEmail);
     }
 
     private void loadMeals() {

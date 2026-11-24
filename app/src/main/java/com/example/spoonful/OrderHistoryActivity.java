@@ -30,15 +30,20 @@ public class OrderHistoryActivity extends AppCompatActivity {
         setContentView(R.layout.activity_order_history);
 
         email = getIntent().getStringExtra("email");
+        if (email == null || email.isEmpty()) {
+            email = new SessionManager(this).getEmail();
+        }
 
         orderPersistant = new OrderPersistant(this);
 
         rvOrderHistory = findViewById(R.id.rvOrderHistory);
         tvEmptyOrders = findViewById(R.id.tvEmptyOrders);
 
-        rvOrderHistory.setLayoutManager(
-                new LinearLayoutManager(this)
-        );
+        if (rvOrderHistory != null) {
+            rvOrderHistory.setLayoutManager(
+                    new LinearLayoutManager(this)
+            );
+        }
 
         loadOrders();
 
@@ -46,30 +51,44 @@ public class OrderHistoryActivity extends AppCompatActivity {
         BottomNavigationView bottomNav =
                 findViewById(R.id.bottomNavigation);
 
-        BottomNavHelper.setupBottomNav(
-                this,
-                bottomNav,
-                R.id.nav_orders,
-                email
-        );
+        if (bottomNav != null) {
+            BottomNavHelper.setupBottomNav(
+                    this,
+                    bottomNav,
+                    R.id.nav_orders,
+                    email
+            );
+        }
     }
+
 
     private void loadOrders() {
 
-        List<Order> orders = orderPersistant.getOrderHistory(email);
+        List<Order> orders =
+                orderPersistant.getOrderHistory(email);
 
         if (orders.isEmpty()) {
 
-            rvOrderHistory.setVisibility(View.GONE);
-            tvEmptyOrders.setVisibility(View.VISIBLE);
+            if (rvOrderHistory != null) {
+                rvOrderHistory.setVisibility(View.GONE);
+            }
+
+            if (tvEmptyOrders != null) {
+                tvEmptyOrders.setVisibility(View.VISIBLE);
+            }
 
         } else {
 
-            rvOrderHistory.setVisibility(View.VISIBLE);
-            tvEmptyOrders.setVisibility(View.GONE);
+            if (rvOrderHistory != null) {
+                rvOrderHistory.setVisibility(View.VISIBLE);
 
-            OrderAdapter adapter = new OrderAdapter(orders);
-            rvOrderHistory.setAdapter(adapter);
+                OrderAdapter adapter = new OrderAdapter(orders);
+                rvOrderHistory.setAdapter(adapter);
+            }
+
+            if (tvEmptyOrders != null) {
+                tvEmptyOrders.setVisibility(View.GONE);
+            }
         }
     }
 }

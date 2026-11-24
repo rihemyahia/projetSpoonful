@@ -6,7 +6,7 @@
     android:minHeight="44dp"
     android:paddingVertical="8dp"
     android:paddingHorizontal="4dp"
-    android:buttonTint="#D5B7B7"
+    android:buttonTint="@color/sh_primary"
     android:text="200 g Arborio rice"
     android:textColor="#333333"
     android:textSize="15sp" />

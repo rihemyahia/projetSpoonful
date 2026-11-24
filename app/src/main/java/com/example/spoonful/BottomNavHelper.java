@@ -9,7 +9,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 public class BottomNavHelper {
 
     public static void setupBottomNav(Activity activity, BottomNavigationView nav, int currentItemId, String email) {
-        if (nav == null) return;
+        if (nav == null || activity == null) return;
 
         nav.setSelectedItemId(currentItemId);
 
@@ -29,6 +29,15 @@ public class BottomNavHelper {
                     activity.finish();
                 }
                 return true;
+            } else if (id == R.id.nav_recipe ) {
+                Intent intent = new Intent(activity, RecipeActivity.class);
+                intent.putExtra("email", email);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                activity.startActivity(intent);
+                if (!(activity instanceof RecipeActivity)) {
+                    activity.finish();
+                }
+                return true;
             } else if (id == R.id.nav_cart) {
                 Intent intent = new Intent(activity, CartActivity.class);
                 intent.putExtra("email", email);
@@ -38,22 +47,16 @@ public class BottomNavHelper {
                     activity.finish();
                 }
                 return true;
-            } else if (id == R.id.nav_search) {
-                Intent intent = new Intent(activity, RecipeActivity.class);
+            } else if (id == R.id.nav_orders) {
+                Intent intent = new Intent(activity, OrderHistoryActivity.class);
                 intent.putExtra("email", email);
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 activity.startActivity(intent);
-                if (!(activity instanceof CartActivity)) {
+                if (!(activity instanceof OrderHistoryActivity)) {
                     activity.finish();
                 }
-
-                Toast.makeText(activity, "Search clicked", Toast.LENGTH_SHORT).show();
                 return true;
             } else if (id == R.id.nav_profile) {
-                if (activity instanceof HomeActivity) {
-                    // Trigger logout dialog in HomeActivity
-                    // Or launch profile screen
-                }
                 Toast.makeText(activity, "Profile clicked", Toast.LENGTH_SHORT).show();
                 return true;
             }

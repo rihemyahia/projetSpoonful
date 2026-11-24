@@ -179,40 +179,59 @@ public class RecipeDetailsActivity extends AppCompatActivity {
 
         if (btnAddToCart != null) {
             btnAddToCart.setOnClickListener(v -> {
-                if (adapter == null) return;
-                List<RecipeIngredient> selected = adapter.getSelectedIngredients();
+                try {
+                    if (adapter == null) return;
+                    List<RecipeIngredient> selected = adapter.getSelectedIngredients();
 
-                if (selected.isEmpty()) {
-                    Toast.makeText(this, "Please select at least one ingredient", Toast.LENGTH_SHORT).show();
-                    return;
+                    if (selected == null || selected.isEmpty()) {
+                        Toast.makeText(this, "Please select at least one ingredient", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    String email = getIntent().getStringExtra("email");
+                    if (email == null || email.trim().isEmpty()) {
+                        email = "global";
+                    }
+
+                    CartPersistant cartPersistant = new CartPersistant(this);
+                    int mealId = (meal != null) ? meal.getId() : 0;
+                    String mealName = (meal != null && meal.getName() != null) ? meal.getName() : "Recipe";
+                    String imageName = (meal != null && meal.getImageName() != null) ? meal.getImageName() : "ic_logo";
+
+                    for (RecipeIngredient ing : selected) {
+                        if (ing == null) continue;
+                        double scaledQty = ing.calculateQuantity(currentServings);
+                        double scaledPrice = ing.calculatePrice(currentServings);
+                        String ingName = ing.getName() != null ? ing.getName() : "Ingredient";
+                        String ingUnit = ing.getUnit() != null ? ing.getUnit() : "";
+
+                        cartPersistant.addIngredientToCart(
+                                email,
+                                mealId,
+                                mealName,
+                                ingName,
+                                scaledQty,
+                                ingUnit,
+                                scaledPrice,
+                                imageName
+                        );
+                    }
+
+                    final String userEmail = email;
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle("Ingredients Added!")
+                            .setMessage(selected.size() + " ingredient(s) added to cart for " + mealName + ".")
+                            .setPositiveButton("Go to Cart", (dialog, which) -> {
+                                Intent intent = new Intent(this, CartActivity.class);
+                                intent.putExtra("email", userEmail);
+                                startActivity(intent);
+                            })
+                            .setNegativeButton("Continue", null)
+                            .show();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Toast.makeText(this, "Failed to add ingredients to cart: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 }
-
-                String email = getIntent().getStringExtra("email");
-                CartPersistant cartPersistant = new CartPersistant(this);
-
-                for (RecipeIngredient ing : selected) {
-                    double scaledQty = ing.calculateQuantity(currentServings);
-                    cartPersistant.addIngredientToCart(
-                            email,
-                            meal.getId(),
-                            meal.getName(),
-                            ing.getName(),
-                            scaledQty,
-                            ing.getUnit(),
-                            meal.getImageName()
-                    );
-                }
-
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle("Ingredients Added!")
-                        .setMessage(selected.size() + " ingredient(s) added to cart for " + meal.getName() + ".")
-                        .setPositiveButton("Go to Cart", (dialog, which) -> {
-                            Intent intent = new Intent(this, CartActivity.class);
-                            intent.putExtra("email", email);
-                            startActivity(intent);
-                        })
-                        .setNegativeButton("Continue", null)
-                        .show();
             });
         }
     }

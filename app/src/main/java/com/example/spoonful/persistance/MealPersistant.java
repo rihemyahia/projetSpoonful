@@ -1,6 +1,6 @@
-
 package com.example.spoonful.persistance;
 
+import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -9,7 +9,7 @@ import com.example.spoonful.Model.Meal;
 
 import java.util.ArrayList;
 import java.util.List;
-import android.content.ContentValues;
+
 public class MealPersistant {
 
     private final DatabaseHelper dbHelper;
@@ -178,6 +178,7 @@ public class MealPersistant {
 
         return mealList;
     }
+
     private void seedRisottoRecipe(SQLiteDatabase db) {
 
         // Find the actual ID of Risotto
@@ -218,11 +219,11 @@ public class MealPersistant {
 
         if (count == 0) {
 
-            insertRecipeIngredient(db, mealId, "Arborio rice", 200, "g");
-            insertRecipeIngredient(db, mealId, "Parmesan cheese", 50, "g");
-            insertRecipeIngredient(db, mealId, "Butter", 30, "g");
-            insertRecipeIngredient(db, mealId, "Mushrooms", 100, "g");
-            insertRecipeIngredient(db, mealId, "Water", 400, "ml");
+            insertRecipeIngredient(db, mealId, "Arborio rice", 200, "g", 3.50);
+            insertRecipeIngredient(db, mealId, "Parmesan cheese", 50, "g", 4.00);
+            insertRecipeIngredient(db, mealId, "Butter", 30, "g", 2.00);
+            insertRecipeIngredient(db, mealId, "Mushrooms", 100, "g", 3.00);
+            insertRecipeIngredient(db, mealId, "Water", 400, "ml", 0.00);
         }
     }
 
@@ -231,7 +232,8 @@ public class MealPersistant {
             int mealId,
             String name,
             double quantity,
-            String unit) {
+            String unit,
+            double price) {
 
         ContentValues values = new ContentValues();
 
@@ -239,6 +241,7 @@ public class MealPersistant {
         values.put("name", name);
         values.put("quantity", quantity);
         values.put("unit", unit);
+        values.put("price", price);
 
         db.insert("recipe_ingredients", null, values);
     }

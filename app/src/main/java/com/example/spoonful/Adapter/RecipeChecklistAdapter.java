@@ -69,8 +69,8 @@ public class RecipeChecklistAdapter extends RecyclerView.Adapter<RecipeChecklist
 
         RecipeIngredient ingredient = ingredients.get(position);
 
-        double quantity =
-                ingredient.calculateQuantity(newServings);
+        double quantity = ingredient.calculateQuantity(newServings);
+        double calculatedPrice = ingredient.calculatePrice(newServings);
 
         String quantityText;
 
@@ -84,9 +84,13 @@ public class RecipeChecklistAdapter extends RecyclerView.Adapter<RecipeChecklist
             );
         }
 
-        String text = quantityText + " "
-                + ingredient.getUnit() + " "
-                + ingredient.getName();
+        String text;
+        if (calculatedPrice > 0) {
+            String priceText = String.format(Locale.getDefault(), "%.2f DT", calculatedPrice);
+            text = quantityText + " " + ingredient.getUnit() + " " + ingredient.getName() + " — " + priceText;
+        } else {
+            text = quantityText + " " + ingredient.getUnit() + " " + ingredient.getName();
+        }
 
         holder.checkBox.setText(text);
 

@@ -1,19 +1,21 @@
 
 package com.example.spoonful.Adapter;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.spoonful.Model.Order;
+import com.example.spoonful.OrderDetailsActivity;
 import com.example.spoonful.R;
 
 import java.util.List;
+import java.util.Locale;
 
 public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.VH> {
 
@@ -56,19 +58,25 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.VH> {
         h.date.setText(order.getDate());
 
         h.total.setText(String.format(
-                java.util.Locale.getDefault(),
+                Locale.getDefault(),
                 "Total: %.2f DT",
                 order.getTotalPrice()
         ));
 
         h.status.setText(order.getStatus());
 
+        // Open order details when clicked
         h.itemView.setOnClickListener(v -> {
-            Toast.makeText(
+
+            Intent intent = new Intent(
                     v.getContext(),
-                    "Order #" + order.getId(),
-                    Toast.LENGTH_SHORT
-            ).show();
+                    OrderDetailsActivity.class
+            );
+
+            intent.putExtra("order_id", order.getId());
+            intent.putExtra("email", order.getEmail());
+
+            v.getContext().startActivity(intent);
         });
     }
 
