@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Application -->
+    <string name="app_name">Spoonful</string>
+    <string name="app_tagline">Spoonful</string>
+    <string name="recipe_header_title">Recettes</string>
+    <string name="recipe_header_subtitle">Guide de cuisine et calculateur d\'ingrédients</string>
+
+    <!-- Intro -->
+    <string name="intro_title_1">Frais. Bio. Livré chez vous.</string>
+    <string name="intro_subtitle_1">Des ingrédients frais de la ferme, préparés et livrés à votre porte.</string>
+    <string name="intro_title_2">Des repas dignes d\'un chef à la maison</string>
+    <string name="intro_subtitle_2">Des recettes simples avec des instructions étape par étape.</string>
+    <string name="intro_title_3">Choisissez vos plats préférés</string>
+    <string name="intro_subtitle_3">Des dizaines de plats chaque semaine, adaptés à vos goûts.</string>
+    <string name="intro_title_4">Prêt en 30 minutes</string>
+    <string name="intro_subtitle_4">Moins de préparation, moins de gaspillage, plus de saveur.</string>
+    <string name="intro_start">Commencer</string>
+    <string name="intro_get_started">Commencer</string>
+
+    <!-- Login -->
+    <string name="login_logo_desc">Logo de l\'application</string>
+    <string name="login_welcome">Bon retour parmi nous</string>
+    <string name="login_subtitle">Connectez-vous pour continuer</string>
+    <string name="login_card_title">Connexion</string>
+    <string name="login_email_label">Adresse e-mail</string>
+    <string name="login_password_label">Mot de passe</string>
+    <string name="login_forgot">Mot de passe oublié ?</string>
+    <string name="login_button">Se connecter</string>
+    <string name="login_or">ou</string>
+    <string name="login_google">Continuer avec Google</string>
+    <string name="login_new_here">Nouveau ici ?</string>
+    <string name="login_create_account">Créer un compte</string>
+    <string name="login_footer">StudentHub — Organisez votre vie universitaire</string>
+    <string name="meal_price">%1$.0f DT</string>
+    <string name="meal_rating">%1$.1f</string>
+    <string name="meal_warning">⚠ %1$s</string>
+
+    <string name="home_upcoming">À venir</string>
+    <string name="home_change_by">Modification possible jusqu’au lundi 30</string>
+    <string name="home_edit_delivery">Modifier la livraison</string>
+    <string name="home_selection_title">Sélection du\njour</string>
+
+    <!-- Register -->
+    <string name="register_title">Créer un compte</string>
+    <string name="register_subtitle">Inscrivez-vous pour continuer</string>
+    <string name="register_nom_label">Nom</string>
+    <string name="register_prenom_label">Prénom</string>
+    <string name="register_confirm_label">Confirmer le mot de passe</string>
+    <string name="register_button">S\'inscrire</string>
+    <string name="register_already_account">J\'ai déjà un compte</string>
+    <string name="register_login_action">Se connecter</string>
+
+    <!-- Map Picker -->
+    <string name="map_selected_location">Emplacement sélectionné</string>
+    <string name="map_my_location">Ma position</string>
+    <string name="map_delivery_location">Adresse de livraison</string>
+    <string name="map_move_to_select">Déplacez la carte pour sélectionner…</string>
+    <string name="map_confirm_location">Confirmer l\'emplacement</string>
+
+    <!-- Location -->
+    <string name="loc_img1_desc">Grilled squid</string>
+    <string name="loc_img2_desc">Lunch dish</string>
+    <string name="loc_enjoy">Profitez de votre déjeuner</string>
+    <string name="loc_subtitle">Détendez-vous sans vous soucier de quoi manger. Nos plans de repas personnalisés sont préparés et adaptés à vos besoins.</string>
+    <string name="loc_locate_me">Me géolocaliser</string>
+    <string name="loc_provide_location">Fournir l\'adresse de livraison</string>
+
+    <!-- Onboarding Common -->
+    <string name="onboarding_none">Aucun</string>
+    <string name="onboarding_gluten">Gluten</string>
+    <string name="onboarding_dairy">Produits laitiers</string>
+    <string name="onboarding_nuts">Fruits à coque</string>
+    <string name="onboarding_shellfish">Crustacés</string>
+    <string name="onboarding_eggs">Œufs</string>
+    <string name="onboarding_other">Autre</string>
+    <string name="onboarding_previous">Précédent</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_finish">Terminer</string>
+
+    <!-- Allergies -->
+    <string name="allergies_title">Allergies et intolérances</string>
+    <string name="allergies_subtitle">Pour vous offrir la meilleure expérience diététique personnalisée, nous avons besoin de plus d\'informations vous concernant.</string>
+
+    <!-- Dietary Restrictions -->
+    <string name="dietary_title">Restrictions alimentaires</string>
+    <string name="dietary_subtitle">Pour vous offrir la meilleure expérience diététique personnalisée, nous avons besoin de plus d\'informations vous concernant.</string>
+    <string name="dietary_low_carb">Faible en glucides</string>
+    <string name="dietary_low_sugar">Faible en sucre</string>
+    <string name="dietary_low_fat">Faible en graisses</string>
+    <string name="dietary_high_protein">Riche en protéines</string>
+
+    <!-- Goals -->
+    <string name="goals_title">Objectifs diététiques</string>
+    <string name="goals_subtitle">Pour vous offrir la meilleure expérience diététique personnalisée, nous avons besoin de plus d\'informations vous concernant.</string>
+    <string name="goals_lose_weight">Perdre du poids</string>
+    <string name="goals_maintain">Maintenir son poids</string>
+    <string name="goals_gain_muscle">Prendre du muscle</string>
+    <string name="goals_eat_healthy">Manger plus sainement</string>
+
+    <!-- Orders -->
+    <string name="orders_title">Mes Commandes</string>
+    <string name="orders_empty">Vous n\'avez pas encore passé de commande</string>
+
+    <!-- Meal Details -->
+    <string name="meal_details_servings">Nombre de personnes</string>
+    <string name="meal_details_ingredients">Ingrédients</string>
+
+    <!-- Cart -->
+    <string name="cart_title">Mon Panier</string>
+    <string name="cart_checkout">Commander les articles sélectionnés</string>
+    <string name="cart_qty_label">Quantité / Portions :</string>
+
+    <!-- Order details -->
+    <string name="order_details_overline">COMMANDES</string>
+    <string name="order_details_title">Détails de la commande</string>
+    <string name="order_details_number">Commande #%1$d</string>
+
+    <!-- Sections -->
+    <string name="order_details_meals">REPAS</string>
+    <string name="order_details_ingredients">INGRÉDIENTS DE RECETTE</string>
+
+    <!-- Empty states -->
+    <string name="order_details_invalid">Commande invalide.</string>
+    <string name="order_details_no_meals">Aucun repas dans cette commande.</string>
+    <string name="order_details_no_ingredients">Aucun ingrédient de recette dans cette commande.</string>
+
+    <!-- Meal information -->
+    <string name="order_details_meal_fallback">Repas #%1$d</string>
+    <string name="order_details_quantity">Quantité : %1$s</string>
+    <string name="order_details_unit_price">Prix unitaire : %1$.2f DT</string>
+    <string name="order_details_subtotal">Sous-total : %1$.2f DT</string>
+
+    <!-- Ingredient information -->
+    <string name="order_details_recipe_fallback">Recette</string>
+    <string name="order_details_price">Prix : %1$.2f DT</string>
+
+    <!-- Recipe Details -->
+    <string name="recipe_back_desc">Retour</string>
+    <string name="recipe_image_desc">Image de la recette</string>
+    <string name="recipe_default_name">Nom de la recette</string>
+    <string name="recipe_default_desc">Description de la recette</string>
+    <string name="recipe_ingredients_title">Ingrédients</string>
+    <string name="recipe_servings_label">Nombre de portions</string>
+    <string name="recipe_decrease_servings">Diminuer les portions</string>
+    <string name="recipe_increase_servings">Augmenter les portions</string>
+    <string name="recipe_add_to_cart">Ajouter les ingrédients sélectionnés au panier</string>
+
+    <!-- Profile -->
+    <string name="profile_account_header">COMPTE</string>
+    <string name="profile_title">Mon Profil</string>
+    <string name="profile_subtitle">Manage your personal information and food preferences</string>
+    <string name="profile_personal_info">Personal information</string>
+    <string name="profile_email_label">Adresse e-mail</string>
+    <string name="profile_address_header">Adresse de livraison</string>
+    <string name="profile_address_default">Définir l\'adresse de livraison</string>
+    <string name="profile_address_hint">Appuyez pour changer l\'emplacement sur la carte ➔</string>
+    <string name="profile_allergies_header">Allergies et restrictions</string>
+    <string name="profile_allergies_default">Aucune</string>
+    <string name="profile_allergies_hint">Appuyez pour mettre à jour les allergies ➔</string>
+    <string name="profile_dietary_header">Préférences alimentaires</string>
+    <string name="profile_dietary_hint">Appuyez pour mettre à jour les préférences ➔</string>
+    <string name="profile_goals_header">Mes objectifs</string>
+    <string name="profile_goals_hint">Appuyez pour mettre à jour les objectifs ➔</string>
+    <string name="profile_logout">Se déconnecter</string>
+    <string name="profile_overline">COMPTE</string>
+    <string name="profile_section_preferences">PRÉFÉRENCES</string>
+    <string name="profile_label_address">Adresse de livraison</string>
+    <string name="profile_address_empty">Ajouter une adresse de livraison</string>
+    <string name="profile_label_allergies">Allergies et restrictions</string>
+    <string name="profile_label_dietary">Préférences alimentaires</string>
+    <string name="profile_label_goals">Mes objectifs</string>
+    <string name="profile_value_none">Aucun</string>
+
+    <!-- Numéros décoratifs -->
+    <string name="profile_index_01" translatable="false">01</string>
+    <string name="profile_index_02" translatable="false">02</string>
+    <string name="profile_index_03" translatable="false">03</string>
+    <string name="profile_index_04" translatable="false">04</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_recipes">Recettes</string>
+    <string name="nav_cart">Panier</string>
+    <string name="nav_orders">Commandes</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Messages / Toasts -->
+    <string name="toast_past_date">Vous ne pouvez pas sélectionner une date passée pour la livraison</string>
+    <string name="msg_champs_vides">Veuillez remplir tous les champs</string>
+    <string name="msg_email_invalide">Adresse e-mail invalide</string>
+    <string name="msg_email_existe">Cet e-mail est déjà utilisé</string>
+    <string name="msg_mdp_different">Passwords do not match</string>
+    <string name="msg_inscription_ok">Inscription réussie.</string>
+    <string name="msg_inscription_ko">Échec de l\'ajout d\'un utilisateur</string>
+    <string name="msg_connexion_ok">Connexion réussie.</string>
+    <string name="msg_connexion_ko">E-mail ou mot de passe incorrect.</string>
+    <string name="msg_email_inconnu">Aucun compte ne correspond à cet e-mail.</string>
+
+</resources>
