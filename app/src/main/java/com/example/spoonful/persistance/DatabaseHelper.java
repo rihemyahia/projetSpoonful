@@ -8,7 +8,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // Database
     public static final String DB_NAME = "spooneful.db";
-    public static final int DB_VERSION = 20;
+    public static final int DB_VERSION = 22;
 
     // Tables
     public static final String TABLE_RECIPE_INGREDIENTS = "recipe_ingredients";
@@ -58,6 +58,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_MEAL_IMAGE = "image_name";
     public static final String COL_MEAL_INGREDIENTS = "ingredients";
     public static final String COL_MEAL_DIET = "diet_type";
+    public static final String COL_MEAL_DAY = "day_of_week";
+    public static final String COL_MEAL_DATE = "date_str";
 
     // Meal type columns
     public static final String COL_MEAL_FOR_SALE = "for_sale";
@@ -214,6 +216,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COL_MEAL_IMAGE + " TEXT, " +
                 COL_MEAL_INGREDIENTS + " TEXT, " +
                 COL_MEAL_DIET + " TEXT, " +
+                COL_MEAL_DAY + " TEXT DEFAULT 'MONDAY', " +
+                COL_MEAL_DATE + " TEXT DEFAULT '', " +
                 COL_CALORIES + " INTEGER DEFAULT 1284, " +
                 COL_FAT_PERCENT + " INTEGER DEFAULT 29, " +
                 COL_PROTEIN_PERCENT + " INTEGER DEFAULT 65, " +
@@ -500,6 +504,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 db.execSQL("DROP TABLE IF EXISTS " + TABLE_USER_ORDERS);
             } catch (Exception ignored) {}
             createOrdersTable(db);
+        }
+
+        // Version 20 -> Version 21: Add day_of_week to meals table
+        if (oldVersion < 21) {
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_MEAL_DAY +
+                        " TEXT DEFAULT 'MONDAY'");
+            } catch (Exception ignored) {}
+        }
+
+        // Version 21 -> Version 22: Add date_str to meals table
+        if (oldVersion < 22) {
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_MEAL_DATE +
+                        " TEXT DEFAULT ''");
+            } catch (Exception ignored) {}
         }
     }
 }

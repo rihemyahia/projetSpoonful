@@ -3,6 +3,7 @@
     <!-- Application -->
     <string name="app_name">Spoonful</string>
     <string name="app_tagline">Spoonful</string>
+    <string name="default_web_client_id" translatable="false">618139569650-qrcfeanho8en943es6a07qpgi6nr1mht.apps.googleusercontent.com</string>
     <string name="recipe_header_title">Recipes</string>
     <string name="recipe_header_subtitle">Cooking guide and ingredient calculator</string>
 
@@ -110,7 +111,7 @@
     <string name="cart_title">My Cart</string>
     <string name="cart_checkout">Order Selected Items</string>
     <string name="cart_qty_label">Quantity / Servings:</string>
-
+    <string name="google_web_client_id" translatable="false">618139569650-qrcfeanho8en943es6a07qpgi6nr1mht.apps.googleusercontent.com</string>
     <!-- Order History -->
     <string name="order_history_overline">ORDERS</string>
     <string name="order_history_title">My Orders</string>
@@ -202,6 +203,7 @@
     <string name="nav_profile">Profile</string>
 
     <!-- Messages / Toasts -->
+    <string name="toast_past_date">You cannot select past dates for delivery</string>
     <string name="msg_champs_vides">Please fill in all fields</string>
     <string name="msg_email_invalide">Invalid email address</string>
     <string name="msg_email_existe">Cet e-mail est déjà utilisé</string>

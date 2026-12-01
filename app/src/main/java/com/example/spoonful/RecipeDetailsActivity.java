@@ -108,6 +108,8 @@ public class RecipeDetailsActivity extends AppCompatActivity {
                 image,
                 ingredients,
                 diet,
+                "MONDAY",
+                "",
                 calories,
                 fat,
                 protein,

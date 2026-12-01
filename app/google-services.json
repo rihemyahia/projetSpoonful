@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "618139569650",
+    "project_id": "spoonful-a5c4b",
+    "storage_bucket": "spoonful-a5c4b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:618139569650:android:7e659235e8df27a5ab6f6b",
+        "android_client_info": {
+          "package_name": "com.example.spoonful"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "618139569650-itdkb038tqleu7743v58pcaoiqj7rq4h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.spoonful",
+            "certificate_hash": "835c4d6228725b85943764d9bd57a4f25b21cb2a"
+          }
+        },
+        {
+          "client_id": "618139569650-qrcfeanho8en943es6a07qpgi6nr1mht.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWNrNoFHtA-teCUo3s4NLpASS3F-XtBJg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "618139569650-qrcfeanho8en943es6a07qpgi6nr1mht.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

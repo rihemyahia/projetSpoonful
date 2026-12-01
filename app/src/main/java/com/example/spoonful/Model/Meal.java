@@ -1,4 +1,3 @@
-
 package com.example.spoonful.Model;
 
 import android.content.Context;
@@ -18,6 +17,8 @@ public class Meal {
     private String imageName;
     private String ingredients;
     private String dietType;
+    private String dayOfWeek;
+    private String dateStr;
 
     private int calories;
     private int fatPercent;
@@ -27,6 +28,7 @@ public class Meal {
 
     public Meal(int id, String name, double price, double rating,
                 String imageName, String ingredients, String dietType,
+                String dayOfWeek, String dateStr,
                 int calories, int fatPercent, int proteinPercent,
                 int carbPercent, boolean forSale, boolean hasRecipe,
                 int originalServings) {
@@ -38,6 +40,8 @@ public class Meal {
         this.imageName = imageName;
         this.ingredients = ingredients;
         this.dietType = dietType;
+        this.dayOfWeek = dayOfWeek != null ? dayOfWeek : "MONDAY";
+        this.dateStr = dateStr != null ? dateStr : "";
         this.calories = calories;
         this.fatPercent = fatPercent;
         this.proteinPercent = proteinPercent;
@@ -88,6 +92,14 @@ public class Meal {
 
     public String getDietType() {
         return dietType;
+    }
+
+    public String getDayOfWeek() {
+        return dayOfWeek;
+    }
+
+    public String getDateStr() {
+        return dateStr;
     }
 
     public int getCalories() {
