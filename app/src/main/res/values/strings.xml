@@ -2,60 +2,214 @@
 <resources>
     <!-- Application -->
     <string name="app_name">Spoonful</string>
-    <string name="app_tagline">spoofull</string>
+    <string name="app_tagline">Spoonful</string>
     <string name="recipe_header_title">Recipes</string>
-    <string name="recipe_header_subtitle">Discover and explore delicious recipes</string>
+    <string name="recipe_header_subtitle">Cooking guide and ingredient calculator</string>
+
+    <!-- Intro -->
+    <string name="intro_title_1">Fresh. Organic. Delivered.</string>
+    <string name="intro_subtitle_1">Farm-fresh ingredients pre-portioned and delivered to your doorstep.</string>
+    <string name="intro_title_2">Chef-crafted meals at home</string>
+    <string name="intro_subtitle_2">Simple recipes with step-by-step instructions.</string>
+    <string name="intro_title_3">Choose your favorite dishes</string>
+    <string name="intro_subtitle_3">Dozens of dishes every week tailored to your taste.</string>
+    <string name="intro_title_4">Ready in 30 minutes</string>
+    <string name="intro_subtitle_4">Less prep, less waste, more flavor.</string>
+    <string name="intro_start">Get started</string>
+    <string name="intro_get_started">Get started</string>
 
     <!-- Login -->
-    <string name="login_logo_desc">Logo de l\'application</string>
-    <string name="login_welcome">Bon retour parmi nous</string>
-    <string name="login_subtitle">Connectez-vous pour continuer</string>
-    <string name="login_card_title">Connexion</string>
-    <string name="login_email_label">Adresse e-mail</string>
-    <string name="login_password_label">Mot de passe</string>
-    <string name="login_forgot">Mot de passe oublié ?</string>
-    <string name="login_button">Se connecter</string>
-    <string name="login_or">ou</string>
-    <string name="login_google">Continuer avec Google</string>
-    <string name="login_new_here">Nouveau ici ?</string>
-    <string name="login_create_account">Créer un compte</string>
-    <string name="login_footer">StudentHub — Organisez votre vie universitaire</string>
+    <string name="login_logo_desc">Application logo</string>
+    <string name="login_welcome">Welcome back</string>
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="login_card_title">Login</string>
+    <string name="login_email_label">Email address</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_forgot">Forgot password?</string>
+    <string name="login_button">Sign in</string>
+    <string name="login_or">or</string>
+    <string name="login_google">Continue with Google</string>
+    <string name="login_new_here">New here?</string>
+    <string name="login_create_account">Create an account</string>
+    <string name="login_footer">StudentHub — Organize your university life</string>
     <string name="meal_price">%1$.0f DT</string>
     <string name="meal_rating">%1$.1f</string>
     <string name="meal_warning">⚠ %1$s</string>
 
-    <string name="home_upcoming">À venir</string>
+    <string name="home_upcoming">Upcoming</string>
     <string name="home_change_by">Modification possible jusqu’au lundi 30</string>
-    <string name="home_edit_delivery">Modifier la livraison</string>
-    <string name="home_selection_title">Sélection du\njour</string>
-    <!-- Register -->
-    <string name="register_title">Créer un compte</string>
-    <string name="register_subtitle">Inscrivez-vous pour continuer</string>
-    <string name="register_nom_label">Nom</string>
-    <string name="register_prenom_label">Prénom</string>
-    <string name="register_confirm_label">Confirmer le mot de passe</string>
-    <string name="register_button">S\'inscrire</string>
-    <string name="register_already_account">J\'ai déjà un compte</string>
-    <string name="register_login_action">Se connecter</string>
+    <string name="home_edit_delivery">Edit delivery</string>
+    <string name="home_selection_title">Selection of\nthe day</string>
 
-    <!-- Home -->
-    <string name="home_bienvenue">Bienvenue, %1$s !</string>
-    <string name="home_mes_matieres">Mes matières</string>
-    <string name="home_mes_taches">Mes tâches</string>
-    <string name="home_prochaines_echeances">Prochaines échéances</string>
-    <string name="home_exercice">• Exercice 3 — Maths (à faire)&#10;• Rapport TP — Informatique (en cours)&#10;• Lecture — Physique ()</string>
-    <string name="home_se_deconnecter">Se déconnecter</string>
-    <string name="home_echeance_content">15/11 — Examen Maths&#10;• 20/11 — Remise rapport TP&#10;• 25/11 — Contrôle Physique</string>
-    <string name="home_subjects_content">• Mathématiques&#10;• Physique&#10;• Informatique</string>
+    <!-- Register -->
+    <string name="register_title">Create an account</string>
+    <string name="register_subtitle">Sign up to continue</string>
+    <string name="register_nom_label">Last name</string>
+    <string name="register_prenom_label">First name</string>
+    <string name="register_confirm_label">Confirm password</string>
+    <string name="register_button">Sign up</string>
+    <string name="register_already_account">I already have an account</string>
+    <string name="register_login_action">Sign in</string>
+
+    <!-- Map Picker -->
+    <string name="map_selected_location">Selected location</string>
+    <string name="map_my_location">My location</string>
+    <string name="map_delivery_location">Delivery location</string>
+    <string name="map_move_to_select">Move the map to select…</string>
+    <string name="map_confirm_location">Confirm location</string>
+
+    <!-- Location -->
+    <string name="loc_img1_desc">Grilled squid</string>
+    <string name="loc_img2_desc">Lunch dish</string>
+    <string name="loc_enjoy">Enjoy your lunch time</string>
+    <string name="loc_subtitle">Just relax and not overthink what to eat. Our personalized meal plans are prepared and adapted to your needs.</string>
+    <string name="loc_locate_me">Locate me</string>
+    <string name="loc_provide_location">Provide Delivery Location</string>
+
+    <!-- Onboarding Common -->
+    <string name="onboarding_none">None</string>
+    <string name="onboarding_gluten">Gluten</string>
+    <string name="onboarding_dairy">Dairy</string>
+    <string name="onboarding_nuts">Nuts</string>
+    <string name="onboarding_shellfish">Shellfish</string>
+    <string name="onboarding_eggs">Eggs</string>
+    <string name="onboarding_other">Other</string>
+    <string name="onboarding_previous">Previous</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_finish">Finish</string>
+
+    <!-- Allergies -->
+    <string name="allergies_title">Allergies &amp; Intolerances</string>
+    <string name="allergies_subtitle">To offer you the best tailored diet experience we need to know more information about you.</string>
+
+    <!-- Dietary Restrictions -->
+    <string name="dietary_title">Dietary Restrictions</string>
+    <string name="dietary_subtitle">To offer you the best tailored diet experience we need to know more information about you.</string>
+    <string name="dietary_low_carb">Low carb</string>
+    <string name="dietary_low_sugar">Low sugar</string>
+    <string name="dietary_low_fat">Low fat</string>
+    <string name="dietary_high_protein">High protein</string>
+
+    <!-- Goals -->
+    <string name="goals_title">Dietary Goals</string>
+    <string name="goals_subtitle">To offer you the best tailored diet experience we need to know more information about you.</string>
+    <string name="goals_lose_weight">Lose weight</string>
+    <string name="goals_maintain">Maintain</string>
+    <string name="goals_gain_muscle">Gain muscle</string>
+    <string name="goals_eat_healthy">Eat healthier</string>
+
+    <!-- Orders -->
+    <string name="orders_title">My Orders</string>
+    <string name="orders_empty">You haven\'t placed any orders yet</string>
+
+    <!-- Meal Details -->
+    <string name="meal_details_servings">Number of people</string>
+    <string name="meal_details_ingredients">Ingredients</string>
+
+    <!-- Cart -->
+    <string name="cart_title">My Cart</string>
+    <string name="cart_checkout">Order Selected Items</string>
+    <string name="cart_qty_label">Quantity / Servings:</string>
+
+    <!-- Order History -->
+    <string name="order_history_overline">ORDERS</string>
+    <string name="order_history_title">My Orders</string>
+    <string name="order_history_subtitle">Keep track of your purchases and their details.</string>
+    <string name="order_history_section">ORDER HISTORY</string>
+
+    <!-- Order item -->
+    <string name="order_number_placeholder">Order #1</string>
+    <string name="order_status_pending">Pending</string>
+    <string name="order_date_placeholder">2026-11-19</string>
+    <string name="order_total_placeholder">Total: 50.00 DT</string>
+    <string name="order_tap_details">Tap to view order details</string>
+
+    <!-- Empty state -->
+    <string name="order_empty">You haven\'t placed any orders yet.</string>
+
+    <!-- Order details -->
+    <string name="order_details_overline">ORDERS</string>
+    <string name="order_details_title">Order Details</string>
+    <string name="order_details_number">Order #%1$d</string>
+
+    <!-- Sections -->
+    <string name="order_details_meals">MEALS</string>
+    <string name="order_details_ingredients">RECIPE INGREDIENTS</string>
+
+    <!-- Empty states -->
+    <string name="order_details_invalid">Invalid order.</string>
+    <string name="order_details_no_meals">No meals in this order.</string>
+    <string name="order_details_no_ingredients">No recipe ingredients in this order.</string>
+
+    <!-- Meal information -->
+    <string name="order_details_meal_fallback">Meal #%1$d</string>
+    <string name="order_details_quantity">Quantity: %1$s</string>
+    <string name="order_details_unit_price">Unit price: %1$.2f DT</string>
+    <string name="order_details_subtotal">Subtotal: %1$.2f DT</string>
+
+    <!-- Ingredient information -->
+    <string name="order_details_recipe_fallback">Recipe</string>
+    <string name="order_details_price">Price: %1$.2f DT</string>
+
+    <!-- Recipe Details -->
+    <string name="recipe_back_desc">Go back</string>
+    <string name="recipe_image_desc">Recipe image</string>
+    <string name="recipe_default_name">Recipe name</string>
+    <string name="recipe_default_desc">Recipe description</string>
+    <string name="recipe_ingredients_title">Ingredients</string>
+    <string name="recipe_servings_label">Number of servings</string>
+    <string name="recipe_decrease_servings">Decrease servings</string>
+    <string name="recipe_increase_servings">Increase servings</string>
+    <string name="recipe_add_to_cart">Add Selected Ingredients to Cart</string>
+
+    <!-- Profile -->
+    <string name="profile_account_header">ACCOUNT</string>
+    <string name="profile_title">My Profile</string>
+    <string name="profile_subtitle">Manage your personal information and food preferences</string>
+    <string name="profile_personal_info">Personal information</string>
+    <string name="profile_email_label">Email address</string>
+    <string name="profile_address_header">Delivery address</string>
+    <string name="profile_address_default">Set delivery address</string>
+    <string name="profile_address_hint">Tap to change location on map ➔</string>
+    <string name="profile_allergies_header">Allergies &amp; restrictions</string>
+    <string name="profile_allergies_default">None</string>
+    <string name="profile_allergies_hint">Tap to update allergies ➔</string>
+    <string name="profile_dietary_header">Dietary preferences</string>
+    <string name="profile_dietary_hint">Tap to update dietary preferences ➔</string>
+    <string name="profile_goals_header">My goals</string>
+    <string name="profile_goals_hint">Tap to update goals ➔</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_overline">ACCOUNT</string>
+    <string name="profile_section_preferences">PREFERENCES</string>
+    <string name="profile_label_address">Delivery address</string>
+    <string name="profile_address_empty">Set delivery address</string>
+    <string name="profile_label_allergies">Allergies &amp; restrictions</string>
+    <string name="profile_label_dietary">Dietary preferences</string>
+    <string name="profile_label_goals">My goals</string>
+    <string name="profile_value_none">None</string>
+
+    <!-- Decorative row numbers; mark translatable="false" so translators skip them -->
+    <string name="profile_index_01" translatable="false">01</string>
+    <string name="profile_index_02" translatable="false">02</string>
+    <string name="profile_index_03" translatable="false">03</string>
+    <string name="profile_index_04" translatable="false">04</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_recipes">Recipes</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_profile">Profile</string>
+
     <!-- Messages / Toasts -->
-    <string name="msg_champs_vides">Veuillez remplir tous les champs</string>
-    <string name="msg_email_invalide">Adresse e-mail invalide</string>
+    <string name="msg_champs_vides">Please fill in all fields</string>
+    <string name="msg_email_invalide">Invalid email address</string>
     <string name="msg_email_existe">Cet e-mail est déjà utilisé</string>
-    <string name="msg_mdp_different">Les mots de passe ne correspondent pas</string>
-    <string name="msg_inscription_ok">Inscription réussie.</string>
-    <string name="msg_inscription_ko">Échec de l\'ajout d\'un utilisateur</string>
-    <string name="msg_connexion_ok">Connexion réussie.</string>
-    <string name="msg_connexion_ko">E-mail ou mot de passe incorrect.</string>
-    <string name="msg_email_inconnu">Aucun compte ne correspond à cet e-mail.</string>
+    <string name="msg_mdp_different">Passwords do not match</string>
+    <string name="msg_inscription_ok">Registration successful.</string>
+    <string name="msg_inscription_ko">Failed to add user</string>
+    <string name="msg_connexion_ok">Login successful.</string>
+    <string name="msg_connexion_ko">Incorrect email or password.</string>
+    <string name="msg_email_inconnu">No account matches this email.</string>
 
 </resources>

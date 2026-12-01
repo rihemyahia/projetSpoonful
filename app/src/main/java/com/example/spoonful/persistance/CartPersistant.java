@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
 import com.example.spoonful.Model.CartItem;
+import com.example.spoonful.SessionManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,23 +14,55 @@ import java.util.List;
 public class CartPersistant {
 
     private final DatabaseHelper dbHelper;
+    private final Context context;
 
     public CartPersistant(Context context) {
         this.dbHelper = new DatabaseHelper(context);
+        this.context = context;
+    }
+
+    private int getUserId(SQLiteDatabase db, String email) {
+        if (email == null || email.trim().isEmpty()) {
+            if (context != null) {
+                try {
+                    SessionManager sm = new SessionManager(context);
+                    email = sm.getEmail();
+                } catch (Exception ignored) {}
+            }
+        }
+        if (email == null || email.trim().isEmpty()) {
+            return 1;
+        }
+        Cursor cursor = db.rawQuery(
+                "SELECT " + DatabaseHelper.COL_ID +
+                        " FROM " + DatabaseHelper.TABLE_USERS +
+                        " WHERE " + DatabaseHelper.COL_EMAIL + " = ? LIMIT 1",
+                new String[]{email.trim().toLowerCase()}
+        );
+        int userId = 1;
+        if (cursor.moveToFirst()) {
+            userId = cursor.getInt(0);
+        }
+        cursor.close();
+        return userId;
     }
 
     // Add a regular meal to the user's cart (increment quantity if already exists)
     public void addToCart(String email, int mealId, String name, double price,
                           String imageName, int quantity) {
 
+        if (name == null) name = "Meal";
+        if (imageName == null) imageName = "ic_logo";
+
         SQLiteDatabase db = dbHelper.getWritableDatabase();
+        int userId = getUserId(db, email);
 
         Cursor cursor = db.query(
                 DatabaseHelper.TABLE_CART,
                 new String[]{DatabaseHelper.COL_CART_ID, DatabaseHelper.COL_CART_QUANTITY},
                 DatabaseHelper.COL_CART_USER + " = ? AND " + DatabaseHelper.COL_CART_MEAL_ID + " = ? AND (" +
                         DatabaseHelper.COL_CART_IS_INGREDIENT + " = 0 OR " + DatabaseHelper.COL_CART_IS_INGREDIENT + " IS NULL)",
-                new String[]{email, String.valueOf(mealId)},
+                new String[]{String.valueOf(userId), String.valueOf(mealId)},
                 null, null, null
         );
 
@@ -50,7 +83,7 @@ public class CartPersistant {
         } else {
             cursor.close();
             ContentValues values = new ContentValues();
-            values.put(DatabaseHelper.COL_CART_USER, email);
+            values.put(DatabaseHelper.COL_CART_USER, userId);
             values.put(DatabaseHelper.COL_CART_MEAL_ID, mealId);
             values.put(DatabaseHelper.COL_CART_MEAL_NAME, name);
             values.put(DatabaseHelper.COL_CART_PRICE, price);
@@ -69,15 +102,13 @@ public class CartPersistant {
                                    String ingredientName, double qty, String unit,
                                    double price, String imageName) {
 
-        if (email == null || email.trim().isEmpty()) {
-            email = "global";
-        }
         if (mealName == null) mealName = "Recipe";
         if (ingredientName == null) ingredientName = "Ingredient";
         if (imageName == null) imageName = "ic_logo";
 
         try {
             SQLiteDatabase db = dbHelper.getWritableDatabase();
+            int userId = getUserId(db, email);
 
             Cursor cursor = db.query(
                     DatabaseHelper.TABLE_CART,
@@ -86,7 +117,7 @@ public class CartPersistant {
                             DatabaseHelper.COL_CART_MEAL_ID + " = ? AND " +
                             DatabaseHelper.COL_CART_INGREDIENT_NAME + " = ? AND " +
                             DatabaseHelper.COL_CART_IS_INGREDIENT + " = 1",
-                    new String[]{email, String.valueOf(mealId), ingredientName},
+                    new String[]{String.valueOf(userId), String.valueOf(mealId), ingredientName},
                     null, null, null
             );
 
@@ -108,7 +139,7 @@ public class CartPersistant {
             } else {
                 cursor.close();
                 ContentValues values = new ContentValues();
-                values.put(DatabaseHelper.COL_CART_USER, email);
+                values.put(DatabaseHelper.COL_CART_USER, userId);
                 values.put(DatabaseHelper.COL_CART_MEAL_ID, mealId);
                 values.put(DatabaseHelper.COL_CART_MEAL_NAME, mealName);
                 values.put(DatabaseHelper.COL_CART_PRICE, price);
@@ -134,12 +165,13 @@ public class CartPersistant {
         List<CartItem> cartItems = new ArrayList<>();
 
         SQLiteDatabase db = dbHelper.getReadableDatabase();
+        int userId = getUserId(db, email);
 
         Cursor cursor = db.query(
                 DatabaseHelper.TABLE_CART,
                 null,
-                DatabaseHelper.COL_CART_USER + " = ?",
-                new String[]{email},
+                DatabaseHelper.COL_CART_USER + " = ? OR " + DatabaseHelper.COL_CART_USER + " = ?",
+                new String[]{String.valueOf(userId), "1"},
                 null,
                 null,
                 DatabaseHelper.COL_CART_ID + " ASC"
@@ -241,14 +273,17 @@ public class CartPersistant {
     // Remove all ingredients of a meal group from the cart
     public void removeRecipeGroupFromCart(String email, String mealName) {
 
+        if (mealName == null) mealName = "Recipe";
+
         SQLiteDatabase db = dbHelper.getWritableDatabase();
+        int userId = getUserId(db, email);
 
         db.delete(
                 DatabaseHelper.TABLE_CART,
-                DatabaseHelper.COL_CART_USER + " = ? AND " +
+                "(" + DatabaseHelper.COL_CART_USER + " = ? OR " + DatabaseHelper.COL_CART_USER + " = 1) AND " +
                         DatabaseHelper.COL_CART_MEAL_NAME + " = ? AND " +
                         DatabaseHelper.COL_CART_IS_INGREDIENT + " = 1",
-                new String[]{email, mealName}
+                new String[]{String.valueOf(userId), mealName}
         );
 
         db.close();
@@ -258,11 +293,12 @@ public class CartPersistant {
     public void clearCart(String email) {
 
         SQLiteDatabase db = dbHelper.getWritableDatabase();
+        int userId = getUserId(db, email);
 
         db.delete(
                 DatabaseHelper.TABLE_CART,
-                DatabaseHelper.COL_CART_USER + " = ?",
-                new String[]{email}
+                DatabaseHelper.COL_CART_USER + " = ? OR " + DatabaseHelper.COL_CART_USER + " = 1",
+                new String[]{String.valueOf(userId)}
         );
 
         db.close();

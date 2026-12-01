@@ -1,4 +1,3 @@
-
 package com.example.spoonful;
 
 import android.content.Intent;
@@ -53,7 +52,7 @@ public class MealDetailsActivity extends AppCompatActivity {
         // Get sale and recipe information
         boolean forSale = getIntent().getBooleanExtra("for_sale", true);
         boolean hasRecipe = getIntent().getBooleanExtra("has_recipe", false);
-        int originalServings = getIntent().getIntExtra("original_servings", 2);
+        int originalServings = getIntent().getIntExtra("original_servings", 1);
 
         if (originalServings < 1) {
             originalServings = 2;
@@ -78,9 +77,6 @@ public class MealDetailsActivity extends AppCompatActivity {
 
         TextView tvOriginalServings = findViewById(R.id.tvOriginalServings);
         TextView tvRecipeServings = findViewById(R.id.tvRecipeServings);
-
-        Button btnRecipeMinus = findViewById(R.id.btnRecipeMinus);
-        Button btnRecipePlus = findViewById(R.id.btnRecipePlus);
 
         RecyclerView recyclerRecipeIngredients =
                 findViewById(R.id.recyclerRecipeIngredients);
@@ -167,7 +163,7 @@ public class MealDetailsActivity extends AppCompatActivity {
                 forSale ? View.VISIBLE : View.GONE
         );
 
-        // Show or hide recipe calculator
+        // Show or hide recipe calculator section
         layoutRecipeSection.setVisibility(
                 hasRecipe ? View.VISIBLE : View.GONE
         );
@@ -180,7 +176,7 @@ public class MealDetailsActivity extends AppCompatActivity {
         );
 
         // ------------------------------------
-        // RECIPE CALCULATOR
+        // RECIPE CALCULATOR (Display only, no +/-)
         // ------------------------------------
 
         if (hasRecipe) {
@@ -223,37 +219,9 @@ public class MealDetailsActivity extends AppCompatActivity {
 
             recyclerRecipeIngredients.setAdapter(recipeAdapter);
 
-            // Current number of people
-            final int[] servings = {originalServings};
-
-            tvRecipeServings.setText(String.valueOf(servings[0]));
-
-            // Decrease number of people
-            btnRecipeMinus.setOnClickListener(v -> {
-
-                if (servings[0] > 1) {
-
-                    servings[0]--;
-
-                    tvRecipeServings.setText(
-                            String.valueOf(servings[0])
-                    );
-
-                    recipeAdapter.updateServings(servings[0]);
-                }
-            });
-
-            // Increase number of people
-            btnRecipePlus.setOnClickListener(v -> {
-
-                servings[0]++;
-
-                tvRecipeServings.setText(
-                        String.valueOf(servings[0])
-                );
-
-                recipeAdapter.updateServings(servings[0]);
-            });
+            if (tvRecipeServings != null) {
+                tvRecipeServings.setText(String.valueOf(originalServings));
+            }
         }
 
         // ------------------------------------

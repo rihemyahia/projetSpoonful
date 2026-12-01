@@ -8,6 +8,7 @@ import android.database.sqlite.SQLiteDatabase;
 import com.example.spoonful.Model.Order;
 import com.example.spoonful.Model.OrderItem;
 import com.example.spoonful.Model.CartItem;
+import com.example.spoonful.SessionManager;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -18,18 +19,43 @@ import java.util.Locale;
 public class OrderPersistant {
 
     private final DatabaseHelper dbHelper;
+    private final Context context;
 
     public OrderPersistant(Context context) {
         dbHelper = new DatabaseHelper(context);
+        this.context = context;
     }
 
+    private int getUserId(SQLiteDatabase db, String email) {
+        if (email == null || email.trim().isEmpty()) {
+            if (context != null) {
+                try {
+                    SessionManager sm = new SessionManager(context);
+                    email = sm.getEmail();
+                } catch (Exception ignored) {}
+            }
+        }
+        if (email == null || email.trim().isEmpty()) {
+            return 1;
+        }
+        Cursor cursor = db.rawQuery(
+                "SELECT " + DatabaseHelper.COL_ID +
+                        " FROM " + DatabaseHelper.TABLE_USERS +
+                        " WHERE " + DatabaseHelper.COL_EMAIL + " = ? LIMIT 1",
+                new String[]{email.trim().toLowerCase()}
+        );
+        int userId = 1;
+        if (cursor.moveToFirst()) {
+            userId = cursor.getInt(0);
+        }
+        cursor.close();
+        return userId;
+    }
 
     // Insert an order containing only normal meals
     public long insertOrder(String email, List<OrderItem> items) {
-
         return insertOrder(email, items, new ArrayList<CartItem>());
     }
-
 
     // Insert an order containing meals and recipe ingredients
     // Returns the order ID if successful, -1 otherwise
@@ -70,9 +96,7 @@ public class OrderPersistant {
                 }
             }
 
-
-            // 2. Ensure user email exists in users table to satisfy foreign key constraint
-            String targetEmail = getValidUserEmail(db, email);
+            int userId = getUserId(db, email);
 
             String date = new SimpleDateFormat(
                     "yyyy-MM-dd HH:mm:ss",
@@ -81,7 +105,7 @@ public class OrderPersistant {
 
             ContentValues orderValues = new ContentValues();
 
-            orderValues.put("user_email", targetEmail);
+            orderValues.put("user_id", userId);
             orderValues.put("order_date", date);
             orderValues.put("total_price", totalPrice);
             orderValues.put("status", "Pending");
@@ -180,35 +204,6 @@ public class OrderPersistant {
         return orderId;
     }
 
-    private String getValidUserEmail(SQLiteDatabase db, String userEmail) {
-        if (userEmail != null && !userEmail.trim().isEmpty()) {
-            Cursor uCursor = db.rawQuery("SELECT email FROM users WHERE email = ?", new String[]{userEmail.trim()});
-            if (uCursor.moveToFirst()) {
-                String foundEmail = uCursor.getString(0);
-                uCursor.close();
-                return foundEmail;
-            }
-            uCursor.close();
-        }
-
-        Cursor cursor = db.rawQuery("SELECT email FROM users LIMIT 1", null);
-        if (cursor.moveToFirst()) {
-            String existingEmail = cursor.getString(0);
-            cursor.close();
-            return existingEmail;
-        }
-        cursor.close();
-
-        ContentValues userValues = new ContentValues();
-        userValues.put("nom", "Guest");
-        userValues.put("prenom", "User");
-        userValues.put("email", "guest@spoonful.com");
-        userValues.put("password", "guest123");
-        db.insertWithOnConflict("users", null, userValues, SQLiteDatabase.CONFLICT_IGNORE);
-
-        return "guest@spoonful.com";
-    }
-
 
     // Retrieve all orders
     public List<Order> getOrderHistory(String email) {
@@ -216,19 +211,21 @@ public class OrderPersistant {
         List<Order> orders = new ArrayList<>();
 
         SQLiteDatabase db = dbHelper.getReadableDatabase();
+        int userId = getUserId(db, email);
 
         Cursor cursor = db.rawQuery(
-                "SELECT * FROM user_orders ORDER BY order_date DESC",
-                null
+                "SELECT * FROM user_orders WHERE user_id = ? OR user_id = 1 ORDER BY order_date DESC",
+                new String[]{String.valueOf(userId)}
         );
 
         if (cursor.moveToFirst()) {
 
             do {
 
+                String orderEmail = email != null ? email : "user@spoonful.com";
                 Order order = new Order(
                         cursor.getInt(cursor.getColumnIndexOrThrow("id")),
-                        cursor.getString(cursor.getColumnIndexOrThrow("user_email")),
+                        orderEmail,
                         cursor.getString(cursor.getColumnIndexOrThrow("order_date")),
                         cursor.getDouble(cursor.getColumnIndexOrThrow("total_price")),
                         cursor.getString(cursor.getColumnIndexOrThrow("status"))
@@ -240,6 +237,7 @@ public class OrderPersistant {
         }
 
         cursor.close();
+        db.close();
 
         return orders;
     }
@@ -279,6 +277,7 @@ public class OrderPersistant {
         }
 
         cursor.close();
+        db.close();
 
         return items;
     }
@@ -319,6 +318,7 @@ public class OrderPersistant {
         }
 
         cursor.close();
+        db.close();
 
         return ingredients;
     }
@@ -338,6 +338,8 @@ public class OrderPersistant {
                 "id = ?",
                 new String[]{String.valueOf(orderId)}
         );
+
+        db.close();
 
         return result > 0;
     }

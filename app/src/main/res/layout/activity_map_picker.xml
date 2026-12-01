@@ -15,7 +15,7 @@
         android:layout_height="48dp"
         android:layout_gravity="center"
         android:layout_marginBottom="48dp"
-        android:contentDescription="Selected location"
+        android:contentDescription="@string/map_selected_location"
         android:src="@drawable/ic_pin" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -25,7 +25,7 @@
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="210dp"
-        android:contentDescription="My location"
+        android:contentDescription="@string/map_my_location"
         android:src="@drawable/ic_my_location"
         app:backgroundTint="@color/sh_card"
         app:tint="@color/sh_primary" />
@@ -49,7 +49,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Delivery location"
+                android:text="@string/map_delivery_location"
                 android:textAppearance="?attr/textAppearanceLabelLarge"
                 android:textColor="@color/sh_ink_soft" />
 
@@ -60,7 +60,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="16dp"
                 android:minLines="2"
-                android:text="Move the map to select…"
+                android:text="@string/map_move_to_select"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="@color/sh_ink"
                 android:textStyle="bold" />
@@ -69,7 +69,7 @@
                 android:id="@+id/btnConfirm"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:text="Confirm location"
+                android:text="@string/map_confirm_location"
                 android:textAllCaps="false"
                 android:textSize="16sp"
                 android:textStyle="bold"

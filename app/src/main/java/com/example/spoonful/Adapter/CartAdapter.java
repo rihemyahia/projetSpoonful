@@ -1,4 +1,3 @@
-
 package com.example.spoonful.Adapter;
 
 import android.view.LayoutInflater;
@@ -19,13 +18,14 @@ import com.example.spoonful.R;
 import com.example.spoonful.persistance.CartPersistant;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public static class DisplayItem {
-
         public static final int TYPE_HEADER = 0;
         public static final int TYPE_INGREDIENT = 1;
         public static final int TYPE_MEAL = 2;
@@ -66,79 +66,56 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     private void buildDisplayItems() {
-
         displayItems.clear();
 
-        List<String> processedRecipes = new ArrayList<>();
+        // 1. Regular meals
+        for (CartItem item : rawCartItems) {
+            if (!item.isIngredient()) {
+                displayItems.add(new DisplayItem(DisplayItem.TYPE_MEAL, null, null, item));
+            }
+        }
+
+        // 2. Group recipe ingredients by mealName
+        Map<String, List<CartItem>> ingredientGroups = new LinkedHashMap<>();
+        Map<String, String> groupImages = new LinkedHashMap<>();
 
         for (CartItem item : rawCartItems) {
-
-            if (item == null) {
-                continue;
-            }
-
-            if (!item.isIngredient()) {
-
-                // Display a ready-made meal
-                displayItems.add(new DisplayItem(
-                        DisplayItem.TYPE_MEAL,
-                        null,
-                        null,
-                        item
-                ));
-
-            } else {
-
-                String mealName = item.getMealName();
-
-                if (mealName == null) {
-                    mealName = "";
+            if (item.isIngredient()) {
+                String groupName = item.getMealName();
+                if (!ingredientGroups.containsKey(groupName)) {
+                    ingredientGroups.put(groupName, new ArrayList<>());
+                    groupImages.put(groupName, item.getImageName());
                 }
+                List<CartItem> list = ingredientGroups.get(groupName);
+                if (list != null) {
+                    list.add(item);
+                }
+            }
+        }
 
-                // Add each recipe only once
-                if (!processedRecipes.contains(mealName)) {
+        // Add recipe headers and grouped ingredients
+        for (Map.Entry<String, List<CartItem>> entry : ingredientGroups.entrySet()) {
+            String groupName = entry.getKey();
+            String imageName = groupImages.get(groupName);
 
-                    processedRecipes.add(mealName);
+            displayItems.add(new DisplayItem(DisplayItem.TYPE_HEADER, groupName, imageName, null));
 
-                    // Recipe header
-                    displayItems.add(new DisplayItem(
-                            DisplayItem.TYPE_HEADER,
-                            mealName,
-                            item.getImageName(),
-                            null
-                    ));
-
-                    // Add all ingredients belonging to this recipe
-                    for (CartItem ingredient : rawCartItems) {
-
-                        if (ingredient != null
-                                && ingredient.isIngredient()
-                                && mealName.equals(ingredient.getMealName())) {
-
-                            displayItems.add(new DisplayItem(
-                                    DisplayItem.TYPE_INGREDIENT,
-                                    mealName,
-                                    item.getImageName(),
-                                    ingredient
-                            ));
-                        }
-                    }
+            List<CartItem> itemsInGroup = entry.getValue();
+            if (itemsInGroup != null) {
+                for (CartItem ingItem : itemsInGroup) {
+                    displayItems.add(new DisplayItem(DisplayItem.TYPE_INGREDIENT, groupName, imageName, ingItem));
                 }
             }
         }
     }
 
     public List<CartItem> getSelectedItems() {
-
         List<CartItem> selected = new ArrayList<>();
-
         for (CartItem item : rawCartItems) {
-
-            if (item != null && selectedItems.contains(item.getId())) {
+            if (selectedItems.contains(item.getId())) {
                 selected.add(item);
             }
         }
-
         return selected;
     }
 
@@ -191,7 +168,8 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     static class IngredientVH extends RecyclerView.ViewHolder {
 
         CheckBox cbSelectIngredient;
-        TextView tvIngredientName, tvIngredientQty, tvIngredientPrice;
+        TextView tvIngredientName, tvIngredientQty, tvIngredientPrice, tvIngredientQuantity;
+        Button btnIngredientPlus, btnIngredientMinus;
         ImageButton btnDeleteIngredient;
 
         IngredientVH(View v) {
@@ -201,6 +179,9 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             tvIngredientName = v.findViewById(R.id.tvIngredientName);
             tvIngredientQty = v.findViewById(R.id.tvIngredientQty);
             tvIngredientPrice = v.findViewById(R.id.tvIngredientPrice);
+            tvIngredientQuantity = v.findViewById(R.id.tvIngredientQuantity);
+            btnIngredientPlus = v.findViewById(R.id.btnIngredientPlus);
+            btnIngredientMinus = v.findViewById(R.id.btnIngredientMinus);
             btnDeleteIngredient = v.findViewById(R.id.btnDeleteIngredient);
         }
     }
@@ -346,15 +327,61 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     item.getFormattedQuantityText()
             );
 
+            if (h.tvIngredientQuantity != null) {
+                h.tvIngredientQuantity.setText(String.valueOf(item.getQuantity()));
+            }
+
             if (h.tvIngredientPrice != null) {
 
                 h.tvIngredientPrice.setText(
                         String.format(
                                 Locale.getDefault(),
                                 "%.2f DT",
-                                item.getPrice()
+                                item.getTotalPrice()
                         )
                 );
+            }
+
+            if (h.btnIngredientPlus != null) {
+                h.btnIngredientPlus.setOnClickListener(v -> {
+                    int newQuantity = item.getQuantity() + 1;
+                    db.updateQuantity(item.getId(), newQuantity);
+                    int rawIdx = rawCartItems.indexOf(item);
+                    if (rawIdx != -1) {
+                        rawCartItems.set(rawIdx, new CartItem(
+                                item.getId(), item.getMealId(), item.getMealName(),
+                                item.getIngredientName(), item.getIngredientQty(), item.getUnit(),
+                                item.getPrice(), item.getImageName(), newQuantity, true
+                        ));
+                    }
+                    buildDisplayItems();
+                    notifyDataSetChanged();
+                    if (holder.itemView.getContext() instanceof CartActivity) {
+                        ((CartActivity) holder.itemView.getContext()).updateCheckoutTotal();
+                    }
+                });
+            }
+
+            if (h.btnIngredientMinus != null) {
+                h.btnIngredientMinus.setOnClickListener(v -> {
+                    if (item.getQuantity() > 1) {
+                        int newQuantity = item.getQuantity() - 1;
+                        db.updateQuantity(item.getId(), newQuantity);
+                        int rawIdx = rawCartItems.indexOf(item);
+                        if (rawIdx != -1) {
+                            rawCartItems.set(rawIdx, new CartItem(
+                                    item.getId(), item.getMealId(), item.getMealName(),
+                                    item.getIngredientName(), item.getIngredientQty(), item.getUnit(),
+                                    item.getPrice(), item.getImageName(), newQuantity, true
+                            ));
+                        }
+                        buildDisplayItems();
+                        notifyDataSetChanged();
+                        if (holder.itemView.getContext() instanceof CartActivity) {
+                            ((CartActivity) holder.itemView.getContext()).updateCheckoutTotal();
+                        }
+                    }
+                });
             }
 
             h.cbSelectIngredient.setOnCheckedChangeListener(null);
@@ -441,7 +468,6 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     }
             );
 
-            // INCREASE QUANTITY
             h.btnPlus.setOnClickListener(v -> {
 
                 int newQuantity = item.getQuantity() + 1;
@@ -452,18 +478,17 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
                 if (rawIdx != -1) {
 
-                    rawCartItems.set(rawIdx, new CartItem(
-                            item.getId(),
-                            item.getMealId(),
-                            item.getMealName(),
-                            item.getIngredientName(),
-                            item.getIngredientQty(),
-                            item.getUnit(),
-                            item.getPrice(),
-                            item.getImageName(),
-                            newQuantity,
-                            false
-                    ));
+                    rawCartItems.set(
+                            position,
+                            new CartItem(
+                                    item.getId(),
+                                    item.getMealId(),
+                                    item.getName(),
+                                    item.getPrice(),
+                                    item.getImageName(),
+                                    newQuantity
+                            )
+                    );
                 }
 
                 buildDisplayItems();
@@ -475,7 +500,6 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             });
 
-            // DECREASE QUANTITY
             h.btnMinus.setOnClickListener(v -> {
 
                 if (item.getQuantity() > 1) {
@@ -488,18 +512,17 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
                     if (rawIdx != -1) {
 
-                        rawCartItems.set(rawIdx, new CartItem(
-                                item.getId(),
-                                item.getMealId(),
-                                item.getMealName(),
-                                item.getIngredientName(),
-                                item.getIngredientQty(),
-                                item.getUnit(),
-                                item.getPrice(),
-                                item.getImageName(),
-                                newQuantity,
-                                false
-                        ));
+                        rawCartItems.set(
+                                position,
+                                new CartItem(
+                                        item.getId(),
+                                        item.getMealId(),
+                                        item.getName(),
+                                        item.getPrice(),
+                                        item.getImageName(),
+                                        newQuantity
+                                )
+                        );
                     }
 
                     buildDisplayItems();
@@ -512,14 +535,15 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 }
             });
 
-            // DELETE MEAL
             h.btnDelete.setOnClickListener(v -> {
 
                 db.removeFromCart(item.getId());
 
-                selectedItems.remove(Integer.valueOf(item.getId()));
+                selectedItems.remove(
+                        Integer.valueOf(item.getId())
+                );
 
-                rawCartItems.remove(item);
+                rawCartItems.remove(position);
 
                 buildDisplayItems();
                 notifyDataSetChanged();
@@ -557,7 +581,8 @@ public class CartAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     .getIdentifier(
                             item.getImageName(),
                             "drawable",
-                            h.itemView.getContext().getPackageName()
+                            h.itemView.getContext()
+                                    .getPackageName()
                     );
 
             h.img.setImageResource(

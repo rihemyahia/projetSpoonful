@@ -77,7 +77,7 @@ public class RecipeActivity extends AppCompatActivity {
             ).show();
         }
 
-        recipeAdapter = new RecipeAdapter(this, recipes);
+        recipeAdapter = new RecipeAdapter(this, recipes, email);
         if (rvRecipes != null) {
             rvRecipes.setAdapter(recipeAdapter);
         }

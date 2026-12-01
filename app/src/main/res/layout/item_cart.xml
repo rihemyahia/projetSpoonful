@@ -118,7 +118,7 @@
                     android:minWidth="28dp"
                     android:paddingHorizontal="2dp"
                     android:singleLine="true"
-                    android:text="2"
+                    android:text="1"
                     android:textColor="#171717"
                     android:textSize="15sp"
                     android:textStyle="bold" />

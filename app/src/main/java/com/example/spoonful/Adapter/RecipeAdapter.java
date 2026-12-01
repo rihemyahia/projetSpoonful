@@ -1,4 +1,3 @@
-
 package com.example.spoonful.Adapter;
 
 import android.content.Context;
@@ -22,10 +21,17 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
 
     private final Context context;
     private final List<Meal> recipes;
+    private String email;
 
     public RecipeAdapter(Context context, List<Meal> recipes) {
         this.context = context;
         this.recipes = recipes;
+    }
+
+    public RecipeAdapter(Context context, List<Meal> recipes, String email) {
+        this.context = context;
+        this.recipes = recipes;
+        this.email = email;
     }
 
     @NonNull
@@ -73,6 +79,7 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
                     RecipeDetailsActivity.class
             );
 
+            intent.putExtra("email", email);
             intent.putExtra("meal_id", meal.getId());
             intent.putExtra("meal_name", meal.getName());
             intent.putExtra("meal_image", meal.getImageName());

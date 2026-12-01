@@ -92,10 +92,10 @@ public class RecipeDetailsActivity extends AppCompatActivity {
         boolean forSale = getIntent().getBooleanExtra("for_sale", false);
         boolean hasRecipe = getIntent().getBooleanExtra("has_recipe", true);
 
-        originalServings = getIntent().getIntExtra("original_servings", 2);
+        originalServings = getIntent().getIntExtra("original_servings", 1);
 
         if (originalServings <= 0) {
-            originalServings = 2;
+            originalServings = 1;
         }
 
         currentServings = originalServings;
@@ -189,6 +189,9 @@ public class RecipeDetailsActivity extends AppCompatActivity {
                     }
 
                     String email = getIntent().getStringExtra("email");
+                    if (email == null || email.trim().isEmpty()) {
+                        email = new SessionManager(this).getEmail();
+                    }
                     if (email == null || email.trim().isEmpty()) {
                         email = "global";
                     }

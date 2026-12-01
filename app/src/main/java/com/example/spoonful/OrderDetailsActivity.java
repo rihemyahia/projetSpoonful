@@ -1,8 +1,8 @@
-
 package com.example.spoonful;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
-import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -11,12 +11,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.spoonful.Model.CartItem;
 import com.example.spoonful.Model.OrderItem;
 import com.example.spoonful.persistance.OrderPersistant;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.List;
-import java.util.Locale;
 
 public class OrderDetailsActivity extends AppCompatActivity {
-
+    String email;
     private LinearLayout layoutOrderDetails;
     private OrderPersistant orderPersistant;
     private int orderId;
@@ -26,6 +26,20 @@ public class OrderDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_order_details);
 
+        email = new SessionManager(this).getEmail();
+
+        BottomNavigationView bottomNav =
+                findViewById(R.id.bottomNavigation);
+
+        if (bottomNav != null) {
+            BottomNavHelper.setupBottomNav(
+                    this,
+                    bottomNav,
+                    R.id.nav_orders,
+                    email
+            );
+        }
+
         orderId = getIntent().getIntExtra("order_id", -1);
 
         layoutOrderDetails = findViewById(R.id.layoutOrderDetails);
@@ -34,7 +48,7 @@ public class OrderDetailsActivity extends AppCompatActivity {
         if (orderId != -1) {
             loadOrderDetails();
         } else {
-            addText("Invalid order.", 16, true);
+            addText(getString(R.string.order_details_invalid), 16, true);
         }
     }
 
@@ -46,33 +60,53 @@ public class OrderDetailsActivity extends AppCompatActivity {
         List<CartItem> ingredients =
                 orderPersistant.getOrderIngredients(orderId);
 
-        addText("Order #" + orderId, 24, true);
+        addText(
+                getString(R.string.order_details_number, orderId),
+                24,
+                true
+        );
 
-        addText("Meals", 20, true);
+        addText(
+                getString(R.string.order_details_meals),
+                20,
+                true
+        );
 
         if (meals.isEmpty()) {
-            addText("No meals in this order.", 15, false);
+
+            addText(
+                    getString(R.string.order_details_no_meals),
+                    15,
+                    false
+            );
+
         } else {
+
             for (OrderItem item : meals) {
 
                 String name = item.getMealName();
 
                 if (name == null || name.isEmpty()) {
-                    name = "Meal #" + item.getMealId();
+                    name = getString(
+                            R.string.order_details_meal_fallback,
+                            item.getMealId()
+                    );
                 }
 
                 addText(name, 16, true);
 
                 addText(
-                        "Quantity: " + item.getQuantity(),
+                        getString(
+                                R.string.order_details_quantity,
+                                String.valueOf(item.getQuantity())
+                        ),
                         14,
                         false
                 );
 
                 addText(
-                        String.format(
-                                Locale.getDefault(),
-                                "Unit price: %.2f DT",
+                        getString(
+                                R.string.order_details_unit_price,
                                 item.getUnitPrice()
                         ),
                         14,
@@ -80,9 +114,8 @@ public class OrderDetailsActivity extends AppCompatActivity {
                 );
 
                 addText(
-                        String.format(
-                                Locale.getDefault(),
-                                "Subtotal: %.2f DT",
+                        getString(
+                                R.string.order_details_subtotal,
                                 item.getSubtotal()
                         ),
                         14,
@@ -93,10 +126,20 @@ public class OrderDetailsActivity extends AppCompatActivity {
             }
         }
 
-        addText("Recipe Ingredients", 20, true);
+        addText(
+                getString(R.string.order_details_ingredients),
+                20,
+                true
+        );
 
         if (ingredients.isEmpty()) {
-            addText("No recipe ingredients in this order.", 15, false);
+
+            addText(
+                    getString(R.string.order_details_no_ingredients),
+                    15,
+                    false
+            );
+
         } else {
 
             String currentMealName = "";
@@ -105,27 +148,38 @@ public class OrderDetailsActivity extends AppCompatActivity {
 
                 String mealName = ingredient.getMealName();
 
-                if (mealName == null) {
-                    mealName = "Recipe";
+                if (mealName == null || mealName.isEmpty()) {
+                    mealName = getString(
+                            R.string.order_details_recipe_fallback
+                    );
                 }
 
                 if (!mealName.equals(currentMealName)) {
+
                     currentMealName = mealName;
+
                     addDivider();
                     addText(currentMealName, 18, true);
                 }
 
-                addText(ingredient.getIngredientName(), 16, true);
                 addText(
-                        "Quantity: " + ingredient.getFormattedQuantityText(),
+                        ingredient.getIngredientName(),
+                        16,
+                        true
+                );
+
+                addText(
+                        getString(
+                                R.string.order_details_quantity,
+                                ingredient.getFormattedQuantityText()
+                        ),
                         14,
                         false
                 );
 
                 addText(
-                        String.format(
-                                Locale.getDefault(),
-                                "Price: %.2f DT",
+                        getString(
+                                R.string.order_details_price,
                                 ingredient.getPrice()
                         ),
                         14,
@@ -142,11 +196,14 @@ public class OrderDetailsActivity extends AppCompatActivity {
         textView.setText(value);
         textView.setTextSize(size);
         textView.setTextColor(
-                getResources().getColor(android.R.color.black)
+                getResources().getColor(R.color.sh_ink)
         );
 
         if (bold) {
-            textView.setTypeface(null, android.graphics.Typeface.BOLD);
+            textView.setTypeface(
+                    null,
+                    Typeface.BOLD
+            );
         }
 
         textView.setPadding(8, 10, 8, 10);
@@ -156,7 +213,7 @@ public class OrderDetailsActivity extends AppCompatActivity {
 
     private void addDivider() {
 
-        android.view.View divider = new android.view.View(this);
+        View divider = new View(this);
 
         LinearLayout.LayoutParams params =
                 new LinearLayout.LayoutParams(
@@ -167,7 +224,9 @@ public class OrderDetailsActivity extends AppCompatActivity {
         params.setMargins(0, 8, 0, 8);
 
         divider.setLayoutParams(params);
-        divider.setBackgroundColor(0xFFCCCCCC);
+        divider.setBackgroundColor(
+                getResources().getColor(R.color.sh_divider)
+        );
 
         layoutOrderDetails.addView(divider);
     }

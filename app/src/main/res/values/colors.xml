@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Organic meal kit palette -->
-    <color name="sh_primary">#2E7D32</color>
-    <color name="sh_primary_dark">#1B5E20</color>
-    <color name="sh_accent">#C0CA33</color>
-    <color name="sh_surface">#F3F7F2</color>
+    <!-- NUTRA Palette -->
+    <color name="sh_primary">#007932</color>
+    <color name="sh_primary_dark">#005824</color>
+    <color name="sh_accent">#77be20</color>
+    <color name="sh_surface">#F4F8F1</color>
     <color name="sh_card">#FFFFFF</color>
-    <color name="sh_ink">#14261A</color>
-    <color name="sh_ink_soft">#52665A</color>
-    <color name="sh_divider">#DCE6DD</color>
-    <color name="sh_header_subtitle">#CFE8D1</color>
-    <color name="sh_bg_center">#3B8A47</color>
-    <color name="sh_bg_edge">#0E3B1D</color>
+    <color name="sh_ink">#00451C</color>
+    <color name="sh_ink_soft">#55755E</color>
+    <color name="sh_divider">#D4E5C9</color>
+    <color name="sh_header_subtitle">#C2E2AE</color>
+    <color name="sh_bg_center">#77be20</color>
+    <color name="sh_bg_edge">#007932</color>
 </resources>

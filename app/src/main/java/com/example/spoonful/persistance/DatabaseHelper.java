@@ -1,4 +1,3 @@
-
 package com.example.spoonful.persistance;
 
 import android.content.Context;
@@ -8,8 +7,8 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     // Database
-    public static final String DB_NAME = "gestion_comptes.db";
-    public static final int DB_VERSION = 18;
+    public static final String DB_NAME = "spooneful.db";
+    public static final int DB_VERSION = 20;
 
     // Tables
     public static final String TABLE_RECIPE_INGREDIENTS = "recipe_ingredients";
@@ -33,19 +32,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     // General columns
     public static final String COL_ID = "id";
 
-    // Settings columns
+    // Settings columns (linked via user_id foreign key to users.id)
     public static final String COL_SETTING_KEY = "setting_key";
-    public static final String COL_SETTING_USER = "user_email";
+    public static final String COL_SETTING_USER = "user_id";
     public static final String COL_SETTING_VALUE = "setting_value";
 
-    // Cart columns
+    // Cart columns (linked via user_id foreign key to users.id)
     public static final String COL_CART_ID = "id";
     public static final String COL_CART_MEAL_ID = "meal_id";
     public static final String COL_CART_MEAL_NAME = "meal_name";
     public static final String COL_CART_PRICE = "price";
     public static final String COL_CART_IMAGE = "image_name";
     public static final String COL_CART_QUANTITY = "quantity";
-    public static final String COL_CART_USER = "user_email";
+    public static final String COL_CART_USER = "user_id";
     public static final String COL_CART_IS_INGREDIENT = "is_ingredient";
     public static final String COL_CART_INGREDIENT_NAME = "ingredient_name";
     public static final String COL_CART_INGREDIENT_QTY = "ingredient_qty";
@@ -85,9 +84,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_EMAIL = "email";
     public static final String COL_PASSWORD = "password";
 
-    // Order columns
+    // Order columns (linked via user_id foreign key to users.id)
     public static final String COL_ORDER_ID = "id";
-    public static final String COL_ORDER_USER = "user_email";
+    public static final String COL_ORDER_USER = "user_id";
     public static final String COL_ORDER_DATE = "order_date";
     public static final String COL_ORDER_TOTAL = "total_price";
     public static final String COL_ORDER_STATUS = "status";
@@ -140,6 +139,20 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(sql);
     }
 
+    // Create settings table linked via user_id foreign key
+    private void createSettingsTable(SQLiteDatabase db) {
+        String sqlSettings = "CREATE TABLE IF NOT EXISTS " + TABLE_SETTINGS + " (" +
+                COL_SETTING_KEY + " TEXT NOT NULL, " +
+                COL_SETTING_USER + " INTEGER NOT NULL DEFAULT 1, " +
+                COL_SETTING_VALUE + " TEXT, " +
+                "PRIMARY KEY(" + COL_SETTING_KEY + ", " +
+                COL_SETTING_USER + "), " +
+                "FOREIGN KEY(" + COL_SETTING_USER + ") REFERENCES " +
+                TABLE_USERS + "(" + COL_ID + ") ON DELETE CASCADE)";
+
+        db.execSQL(sqlSettings);
+    }
+
 
     @Override
     public void onCreate(SQLiteDatabase db) {
@@ -155,14 +168,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(sqlUsers);
 
         // 2. Table settings
-        String sqlSettings = "CREATE TABLE " + TABLE_SETTINGS + " (" +
-                COL_SETTING_KEY + " TEXT NOT NULL, " +
-                COL_SETTING_USER + " TEXT NOT NULL DEFAULT 'global', " +
-                COL_SETTING_VALUE + " TEXT, " +
-                "PRIMARY KEY(" + COL_SETTING_KEY + ", " +
-                COL_SETTING_USER + "))";
-
-        db.execSQL(sqlSettings);
+        createSettingsTable(db);
 
         // 3. Table subjects
         String sqlSubjects = "CREATE TABLE " + TABLE_SUBJECTS + " (" +
@@ -214,18 +220,18 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COL_CARB_PERCENT + " INTEGER DEFAULT 85, " +
                 COL_MEAL_FOR_SALE + " INTEGER NOT NULL DEFAULT 1, " +
                 COL_MEAL_HAS_RECIPE + " INTEGER NOT NULL DEFAULT 0, " +
-                COL_MEAL_SERVINGS + " INTEGER NOT NULL DEFAULT 2)";
+                COL_MEAL_SERVINGS + " INTEGER NOT NULL DEFAULT 1)";
 
         db.execSQL(sqlMeals);
     }
 
 
-    // Create cart table
+    // Create cart table linked via user_id foreign key
     private void createCartTable(SQLiteDatabase db) {
 
         String sqlCart = "CREATE TABLE IF NOT EXISTS " + TABLE_CART + " (" +
                 COL_CART_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                COL_CART_USER + " TEXT NOT NULL, " +
+                COL_CART_USER + " INTEGER NOT NULL DEFAULT 1, " +
                 COL_CART_MEAL_ID + " INTEGER DEFAULT 0, " +
                 COL_CART_MEAL_NAME + " TEXT NOT NULL, " +
                 COL_CART_PRICE + " REAL NOT NULL DEFAULT 0, " +
@@ -234,24 +240,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COL_CART_IS_INGREDIENT + " INTEGER DEFAULT 0, " +
                 COL_CART_INGREDIENT_NAME + " TEXT, " +
                 COL_CART_INGREDIENT_QTY + " REAL DEFAULT 0, " +
-                COL_CART_UNIT + " TEXT)";
+                COL_CART_UNIT + " TEXT, " +
+                "FOREIGN KEY(" + COL_CART_USER + ") REFERENCES " +
+                TABLE_USERS + "(" + COL_ID + ") ON DELETE CASCADE)";
 
         db.execSQL(sqlCart);
     }
 
 
-    // Create orders table
+    // Create orders table linked via user_id foreign key
     private void createOrdersTable(SQLiteDatabase db) {
 
         String sqlOrders = "CREATE TABLE IF NOT EXISTS " +
                 TABLE_USER_ORDERS + " (" +
                 COL_ORDER_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                COL_ORDER_USER + " TEXT NOT NULL, " +
+                COL_ORDER_USER + " INTEGER NOT NULL DEFAULT 1, " +
                 COL_ORDER_DATE + " TEXT NOT NULL, " +
                 COL_ORDER_TOTAL + " REAL NOT NULL, " +
                 COL_ORDER_STATUS + " TEXT NOT NULL DEFAULT 'Pending', " +
                 "FOREIGN KEY(" + COL_ORDER_USER + ") REFERENCES " +
-                TABLE_USERS + "(" + COL_EMAIL + "))";
+                TABLE_USERS + "(" + COL_ID + ") ON DELETE CASCADE)";
 
         db.execSQL(sqlOrders);
     }
@@ -461,7 +469,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         // Version 16 -> Version 17: Add price to recipe_ingredients table
         if (oldVersion < 17) {
-
             try {
                 db.execSQL("ALTER TABLE " + TABLE_RECIPE_INGREDIENTS +
                         " ADD COLUMN " + COL_RECIPE_INGREDIENT_PRICE +
@@ -473,6 +480,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         // Version 17 -> Version 18: Create order ingredients table
         if (oldVersion < 18) {
             createOrderIngredientsTable(db);
+        }
+
+        // Version 18 -> Version 19: Migrate settings table to use user_id foreign key
+        if (oldVersion < 19) {
+            try {
+                db.execSQL("DROP TABLE IF EXISTS " + TABLE_SETTINGS);
+            } catch (Exception ignored) {}
+            createSettingsTable(db);
+        }
+
+        // Version 19 -> Version 20: Migrate cart and user_orders tables to use user_id foreign key
+        if (oldVersion < 20) {
+            try {
+                db.execSQL("DROP TABLE IF EXISTS " + TABLE_CART);
+            } catch (Exception ignored) {}
+            createCartTable(db);
+            try {
+                db.execSQL("DROP TABLE IF EXISTS " + TABLE_USER_ORDERS);
+            } catch (Exception ignored) {}
+            createOrdersTable(db);
         }
     }
 }

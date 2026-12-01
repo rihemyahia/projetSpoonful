@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.example.spoonful.persistance.UserPersistant;
 import com.google.android.material.button.MaterialButton;
@@ -18,6 +19,8 @@ public class DietaryRestrictionsActivity extends AppCompatActivity {
     private MaterialButton btnDietNone, btnLowCarb, btnDietDairy, btnLowSugar, btnLowFat, btnHighProtein, btnDietOther;
     private MaterialButton btnPreviousDiet, btnNextDiet;
     private UserPersistant userPersistant;
+    private String userEmail;
+    private boolean fromProfile = false;
     private final HashSet<String> selectedDiet = new HashSet<>();
 
     @Override
@@ -26,6 +29,11 @@ public class DietaryRestrictionsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_dietary_restrictions);
 
         userPersistant = new UserPersistant(this);
+        userEmail = getIntent().getStringExtra("email");
+        if (userEmail == null || userEmail.isEmpty()) {
+            userEmail = new SessionManager(this).getEmail();
+        }
+        fromProfile = getIntent().getBooleanExtra("from_profile", false);
 
         btnDietNone = findViewById(R.id.btnDietNone);
         btnLowCarb = findViewById(R.id.btnLowCarb);
@@ -36,6 +44,26 @@ public class DietaryRestrictionsActivity extends AppCompatActivity {
         btnDietOther = findViewById(R.id.btnDietOther);
         btnPreviousDiet = findViewById(R.id.btnPreviousDiet);
         btnNextDiet = findViewById(R.id.btnNextDiet);
+
+        if (fromProfile && btnNextDiet != null) {
+            btnNextDiet.setText("Save");
+        }
+
+        // Load existing saved dietary preferences
+        String savedDiet = userPersistant.getUserDietary(userEmail);
+        if (savedDiet != null && !savedDiet.isEmpty()) {
+            for (String p : savedDiet.split(",")) {
+                selectedDiet.add(p.trim());
+            }
+        }
+
+        preselectButton(btnDietNone, "None");
+        preselectButton(btnLowCarb, "Low carb");
+        preselectButton(btnDietDairy, "Dairy");
+        preselectButton(btnLowSugar, "Low sugar");
+        preselectButton(btnLowFat, "Low fat");
+        preselectButton(btnHighProtein, "High protein");
+        preselectButton(btnDietOther, "Other");
 
         setupToggle(btnDietNone, "None");
         setupToggle(btnLowCarb, "Low carb");
@@ -54,12 +82,28 @@ public class DietaryRestrictionsActivity extends AppCompatActivity {
                 sb.append(diet);
             }
 
-            userPersistant.saveUserDietary(sb.toString());
-
+            userPersistant.saveUserDietary(userEmail, sb.toString());
             Toast.makeText(this, "Dietary restrictions saved!", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(DietaryRestrictionsActivity.this, GoalActivity.class);
-            startActivity(intent);
+
+            if (fromProfile) {
+                finish();
+            } else {
+                Intent intent = new Intent(DietaryRestrictionsActivity.this, GoalActivity.class);
+                intent.putExtra("email", userEmail);
+                intent.putExtra("from_profile", false);
+                startActivity(intent);
+                finish();
+            }
         });
+    }
+
+    private void preselectButton(MaterialButton button, String tag) {
+        if (button != null && selectedDiet.contains(tag)) {
+            int primaryColor = ContextCompat.getColor(this, R.color.sh_primary);
+            button.setBackgroundTintList(ColorStateList.valueOf(primaryColor));
+            button.setTextColor(Color.WHITE);
+            button.setStrokeColor(ColorStateList.valueOf(primaryColor));
+        }
     }
 
     private void setupToggle(MaterialButton button, String tag) {
@@ -71,9 +115,10 @@ public class DietaryRestrictionsActivity extends AppCompatActivity {
                 button.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#CCCCCC")));
             } else {
                 selectedDiet.add(tag);
-                button.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#2E7D32")));
+                int primaryColor = ContextCompat.getColor(this, R.color.sh_primary);
+                button.setBackgroundTintList(ColorStateList.valueOf(primaryColor));
                 button.setTextColor(Color.WHITE);
-                button.setStrokeColor(ColorStateList.valueOf(Color.parseColor("#2E7D32")));
+                button.setStrokeColor(ColorStateList.valueOf(primaryColor));
             }
         });
     }

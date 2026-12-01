@@ -8,11 +8,11 @@ public class CartItem {
     private int mealId;             // Meal/Recipe ID
     private String mealName;        // Associated Meal/Recipe Name (e.g., "Mushroom Risotto")
     private String ingredientName;  // Ingredient Name (e.g., "Arborio rice") (null for regular meals)
-    private double ingredientQty;   // Calculated ingredient quantity (e.g., 200.0)
+    private double ingredientQty;   // Calculated base ingredient quantity (e.g., 200.0)
     private String unit;            // Unit (e.g., "g", "cup")
-    private double price;           // Price per unit (0 for free recipe ingredients)
+    private double price;           // Price per unit (total unit price for quantity = 1)
     private String imageName;       // Image resource name
-    private int quantity;           // Quantity multiplier for regular meals
+    private int quantity;           // Quantity multiplier (servings/multiplier)
     private boolean isIngredient;   // True if this cart item is a recipe ingredient
 
     public CartItem(int id, int mealId, String mealName, String ingredientName,
@@ -87,11 +87,12 @@ public class CartItem {
         if (!isIngredient) {
             return String.valueOf(quantity);
         }
+        double totalQty = ingredientQty * quantity;
         String qtyStr;
-        if (ingredientQty == (long) ingredientQty) {
-            qtyStr = String.valueOf((long) ingredientQty);
+        if (totalQty == (long) totalQty) {
+            qtyStr = String.valueOf((long) totalQty);
         } else {
-            qtyStr = String.format(Locale.getDefault(), "%.2f", ingredientQty);
+            qtyStr = String.format(Locale.getDefault(), "%.2f", totalQty);
         }
         return qtyStr + " " + getUnit();
     }

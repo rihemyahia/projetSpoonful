@@ -23,19 +23,23 @@ class IntroActivity : AppCompatActivity() {
     private lateinit var dotsContainer: LinearLayout
     private val dots = mutableListOf<View>()
 
-    // Move these to strings.xml when you're happy with the wording
-    private val titles = listOf(
-        "Fresh. Organic. Delivered.",
-        "Chef-style meals at home",
-        "Pick what you love",
-        "Ready in 30 minutes"
-    )
-    private val subtitles = listOf(
-        "Farm-fresh ingredients, portioned and sent to your door.",
-        "Simple recipes with step-by-step guidance.",
-        "Dozens of weekly dishes, tailored to your taste.",
-        "Less planning, less waste, more flavor."
-    )
+    // Load titles and subtitles from strings.xml for multi-language support
+    private val titles by lazy {
+        listOf(
+            getString(R.string.intro_title_1),
+            getString(R.string.intro_title_2),
+            getString(R.string.intro_title_3),
+            getString(R.string.intro_title_4)
+        )
+    }
+    private val subtitles by lazy {
+        listOf(
+            getString(R.string.intro_subtitle_1),
+            getString(R.string.intro_subtitle_2),
+            getString(R.string.intro_subtitle_3),
+            getString(R.string.intro_subtitle_4)
+        )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

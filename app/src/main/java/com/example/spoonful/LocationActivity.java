@@ -13,7 +13,7 @@ import com.google.android.material.button.MaterialButton;
 
 public class LocationActivity extends AppCompatActivity {
 
-    private MaterialButton btnLocateMe, btnProvideLocation;
+    private MaterialButton btnLocateMe;
     private UserPersistant userPersistant;
     private String userEmail, userPrenom;
 
@@ -28,7 +28,11 @@ public class LocationActivity extends AppCompatActivity {
                     if (address != null && !address.isEmpty()) {
                         userPersistant.saveUserLocation(userEmail, lat, lng, address);
                         Toast.makeText(this, "Localisation enregistrée !", Toast.LENGTH_SHORT).show();
-                        goToHome();
+                        if (getIntent().getBooleanExtra("from_profile", false)) {
+                            finish();
+                        } else {
+                            goToHome();
+                        }
                     }
                 }
             });
@@ -42,14 +46,14 @@ public class LocationActivity extends AppCompatActivity {
 
         // Get user info passed from Login/Register if needed
         userEmail = getIntent().getStringExtra("email");
+        if (userEmail == null || userEmail.isEmpty()) {
+            userEmail = new SessionManager(this).getEmail();
+        }
         userPrenom = getIntent().getStringExtra("prenom");
 
         btnLocateMe = findViewById(R.id.btnLocateMe);
-        btnProvideLocation = findViewById(R.id.btnProvideLocation);
 
-        // Both options open the interactive map picker without manual typing
         btnLocateMe.setOnClickListener(v -> openMapPicker());
-        btnProvideLocation.setOnClickListener(v -> openMapPicker());
     }
 
     private void openMapPicker() {
@@ -62,6 +66,6 @@ public class LocationActivity extends AppCompatActivity {
         intent.putExtra("prenom", userPrenom);
         intent.putExtra("email", userEmail);
         startActivity(intent);
-        finish();
+        // Do NOT call finish() here so LocationActivity stays in backstack for Previous button
     }
 }

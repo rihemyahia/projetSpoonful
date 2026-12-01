@@ -28,7 +28,7 @@ class PlateWheelView @JvmOverloads constructor(
     private var lastSize = 0
 
     private val handler = Handler(Looper.getMainLooper())
-    private var autoDelay = 3200L
+    private var autoDelay = 2000L
     private var autoPlaying = false
     private val autoRunnable = object : Runnable {
         override fun run() {

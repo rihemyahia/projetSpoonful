@@ -57,8 +57,14 @@ public class BottomNavHelper {
                 }
                 return true;
             } else if (id == R.id.nav_profile) {
-                Toast.makeText(activity, "Profile clicked", Toast.LENGTH_SHORT).show();
-                return true;
+Intent intent =new Intent(activity,ProfileActivity.class);
+intent.putExtra("email",email);
+activity.startActivity(intent);
+                if (!(activity instanceof ProfileActivity)) {
+                    activity.finish();
+                }
+
+            return true;
             }
             return false;
         });

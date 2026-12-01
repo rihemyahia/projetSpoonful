@@ -31,7 +31,7 @@
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="Grilled squid"
+                    android:contentDescription="@string/loc_img1_desc"
                     android:scaleType="centerCrop"
                     android:src="@drawable/image1" />
             </com.google.android.material.card.MaterialCardView>
@@ -45,7 +45,7 @@
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="Lunch dish"
+                    android:contentDescription="@string/loc_img2_desc"
                     android:scaleType="centerCrop"
                     android:src="@drawable/image2" />
             </com.google.android.material.card.MaterialCardView>
@@ -58,7 +58,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="48dp"
         android:gravity="center"
-        android:text="Enjoy your lunch time"
+        android:text="@string/loc_enjoy"
         android:textColor="#111111"
         android:textSize="20sp" />
 
@@ -70,11 +70,11 @@
         android:gravity="center"
         android:lineSpacingExtra="6dp"
         android:paddingHorizontal="36dp"
-        android:text="Just relax and not overthink what to eat. This is on our side with our personalized meal plans just prepared and adapted to your needs."
+        android:text="@string/loc_subtitle"
         android:textColor="#222222"
         android:textSize="14sp" />
 
-    <!-- Button 1: Locate me -->
+    <!-- Button: Locate me -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLocateMe"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -84,38 +84,13 @@
         android:layout_marginTop="44dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
-        android:text="Locate me"
+        android:text="@string/loc_locate_me"
         android:textAllCaps="false"
         android:textColor="#2E7D32"
         android:textSize="16sp"
         android:textStyle="bold"
         app:cornerRadius="30dp"
         app:icon="@drawable/ic_locate_me"
-        app:iconGravity="textStart"
-        app:iconPadding="16dp"
-        app:iconSize="26dp"
-        app:iconTint="#444444"
-        app:rippleColor="#C8E6C9"
-        app:strokeColor="#222222"
-        app:strokeWidth="1dp" />
-
-    <!-- Button 2: Provide Delivery Location -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnProvideLocation"
-        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_marginHorizontal="24dp"
-        android:layout_marginTop="16dp"
-        android:insetTop="0dp"
-        android:insetBottom="0dp"
-        android:text="Provide Delivery Location"
-        android:textAllCaps="false"
-        android:textColor="#2E7D32"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:cornerRadius="30dp"
-        app:icon="@drawable/ic_location_pin"
         app:iconGravity="textStart"
         app:iconPadding="16dp"
         app:iconSize="26dp"

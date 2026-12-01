@@ -66,13 +66,18 @@ public class RegisterActivity extends AppCompatActivity {
             long id = userPersistant.ajouterUser(new User(nom, prenom, mail, pass));
 
             if (id > 0) {
+                // Save session so user stays logged in
+                SessionManager sessionManager = new SessionManager(this);
+                sessionManager.createSession(mail);
+
                 Toast.makeText(this, "Inscription réussie.", Toast.LENGTH_SHORT).show();
 
                 Intent intent = new Intent(RegisterActivity.this, LocationActivity.class);
                 intent.putExtra("email", mail);
                 intent.putExtra("prenom", prenom);
                 startActivity(intent);
-                finish();            } else {
+                finish();
+            } else {
                 Toast.makeText(this, "Echec de l'ajout d'un utilisateur", Toast.LENGTH_SHORT).show();
             }
         });

@@ -2,17 +2,32 @@
 <resources>
     <!-- Application -->
     <string name="recipe_header_title">Recipes</string>
-    <string name="recipe_header_subtitle">Discover and explore delicious recipes</string>
-    <string name="app_name">StudentHub</string>
-    <string name="app_tagline">StudentHub</string>
+    <string name="recipe_header_subtitle">Cooking guide and ingredient calculator</string>
+    <string name="app_name">Spoonful</string>
+    <string name="app_tagline">Spoonful</string>
     <string name="meal_price">%1$.0f DT</string>
     <string name="meal_rating">%1$.1f</string>
     <string name="meal_warning">⚠ %1$s</string>
 
-    <string name="home_upcoming">À venir</string>
+    <string name="home_upcoming">Upcoming</string>
     <string name="home_change_by">Modification possible jusqu’au lundi 30</string>
-    <string name="home_edit_delivery">Modifier la livraison</string>
-    <string name="home_selection_title">Sélection du\njour</string>
+    <string name="home_edit_delivery">Edit delivery</string>
+    <string name="home_selection_title">Selection of\nthe day</string>
+
+
+        <string name="intro_title_1">Fresh. Organic. Delivered.</string>
+        <string name="intro_subtitle_1">Farm-fresh ingredients, portioned and sent to your door.</string>
+
+        <string name="intro_title_2">Chef-style meals at home</string>
+        <string name="intro_subtitle_2">Simple recipes with step-by-step guidance.</string>
+
+        <string name="intro_title_3">Pick what you love</string>
+        <string name="intro_subtitle_3">Dozens of weekly dishes, tailored to your taste.</string>
+
+        <string name="intro_title_4">Ready in 30 minutes</string>
+        <string name="intro_subtitle_4">Less planning, less waste, more flavor.</string>
+
+        <string name="intro_start">Get Started</string>
     <!-- Login -->
     <string name="login_logo_desc">Application logo</string>
     <string name="login_welcome">Welcome back</string>
@@ -38,23 +53,97 @@
     <string name="register_already_account">I already have an account</string>
     <string name="register_login_action">Sign in</string>
 
-    <!-- Home -->
-    <string name="home_bienvenue">Welcome, %1$s!</string>
-    <string name="home_mes_matieres">My subjects</string>
-    <string name="home_mes_taches">My tasks</string>
-    <string name="home_prochaines_echeances">Upcoming deadlines</string>
-    <string name="home_exercice">• Exercise 3 — Maths (to do)
-• Lab Report — Computer Science (in progress)
-• Reading — Physics ()
+    <!-- Intro -->
+    <string name="intro_get_started">Get started</string>
 
-</string>
-    <string name="home_subjects_content">• Mathematics
-• Physics
-• Computer Science</string>
+    <!-- Map Picker -->
+    <string name="map_selected_location">Selected location</string>
+    <string name="map_my_location">My location</string>
+    <string name="map_delivery_location">Delivery location</string>
+    <string name="map_move_to_select">Move the map to select…</string>
+    <string name="map_confirm_location">Confirm location</string>
 
-    <string name="home_echeance_content">15/11 — Examen Maths&#10;• 20/11 — Remise rapport TP&#10;• 25/11 — Contrôle Physique</string>
+    <!-- Location -->
+    <string name="loc_img1_desc">Grilled squid</string>
+    <string name="loc_img2_desc">Lunch dish</string>
+    <string name="loc_enjoy">Enjoy your lunch time</string>
+    <string name="loc_subtitle">Just relax and not overthink what to eat. Our personalized meal plans are prepared and adapted to your needs.</string>
+    <string name="loc_locate_me">Locate me</string>
+    <string name="loc_provide_location">Provide Delivery Location</string>
 
-    <string name="home_se_deconnecter">Sign out</string>
+    <!-- Onboarding Common -->
+    <string name="onboarding_none">None</string>
+    <string name="onboarding_gluten">Gluten</string>
+    <string name="onboarding_dairy">Dairy</string>
+    <string name="onboarding_nuts">Nuts</string>
+    <string name="onboarding_shellfish">Shellfish</string>
+    <string name="onboarding_eggs">Eggs</string>
+    <string name="onboarding_other">Other</string>
+    <string name="onboarding_previous">Previous</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_finish">Finish</string>
+
+    <!-- Allergies -->
+    <string name="allergies_title">Allergies &amp; Intolerances</string>
+    <string name="allergies_subtitle">To offer you the best tailored diet experience we need to know more information about you.</string>
+
+    <!-- Dietary Restrictions -->
+    <string name="dietary_title">Dietary Restrictions</string>
+    <string name="dietary_subtitle">To offer you the best tailored diet experience we need to know more information about you.</string>
+    <string name="dietary_low_carb">Low carb</string>
+    <string name="dietary_low_sugar">Low sugar</string>
+    <string name="dietary_low_fat">Low fat</string>
+    <string name="dietary_high_protein">High protein</string>
+
+    <!-- Goals -->
+    <string name="goals_title">Dietary Goals</string>
+    <string name="goals_subtitle">To offer you the best tailored diet experience we need to know more information about you.</string>
+    <string name="goals_lose_weight">Lose weight</string>
+    <string name="goals_maintain">Maintain</string>
+    <string name="goals_gain_muscle">Gain muscle</string>
+    <string name="goals_eat_healthy">Eat healthier</string>
+
+    <!-- Orders -->
+    <string name="orders_title">My Orders</string>
+    <string name="orders_empty">You haven\'t placed any orders yet</string>
+
+    <!-- Meal Details -->
+    <string name="meal_details_servings">Number of people</string>
+    <string name="meal_details_ingredients">Ingredients</string>
+
+    <!-- Cart -->
+    <string name="cart_title">My Cart</string>
+    <string name="cart_checkout">Order Selected Items</string>
+    <string name="cart_qty_label">Quantity / Servings:</string>
+
+    <!-- Recipe Details -->
+    <string name="recipe_back_desc">Go back</string>
+    <string name="recipe_image_desc">Recipe image</string>
+    <string name="recipe_default_name">Recipe name</string>
+    <string name="recipe_default_desc">Recipe description</string>
+    <string name="recipe_ingredients_title">Ingredients</string>
+    <string name="recipe_servings_label">Number of servings</string>
+    <string name="recipe_decrease_servings">Decrease servings</string>
+    <string name="recipe_increase_servings">Increase servings</string>
+    <string name="recipe_add_to_cart">Add Selected Ingredients to Cart</string>
+
+    <!-- Profile -->
+    <string name="profile_account_header">ACCOUNT</string>
+    <string name="profile_title">My Profile</string>
+    <string name="profile_subtitle">Manage your personal information and food preferences</string>
+    <string name="profile_personal_info">Personal information</string>
+    <string name="profile_email_label">Email address</string>
+    <string name="profile_address_header">Delivery address</string>
+    <string name="profile_address_default">Set delivery address</string>
+    <string name="profile_address_hint">Tap to change location on map ➔</string>
+    <string name="profile_allergies_header">Allergies &amp; restrictions</string>
+    <string name="profile_allergies_default">None</string>
+    <string name="profile_allergies_hint">Tap to update allergies ➔</string>
+    <string name="profile_dietary_header">Dietary preferences</string>
+    <string name="profile_dietary_hint">Tap to update dietary preferences ➔</string>
+    <string name="profile_goals_header">My goals</string>
+    <string name="profile_goals_hint">Tap to update goals ➔</string>
+    <string name="profile_logout">Log out</string>
 
     <!-- Messages / Toasts -->
     <string name="msg_champs_vides">Please fill in all fields</string>
