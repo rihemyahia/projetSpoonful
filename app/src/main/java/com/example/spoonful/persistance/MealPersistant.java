@@ -20,10 +20,19 @@ public class MealPersistant {
         this.userPersistant = new UserPersistant(context);
     }
 
+    private void ensureColumnExists(SQLiteDatabase db, String tableName, String columnName, String columnDefinition) {
+        try {
+            db.execSQL("ALTER TABLE " + tableName + " ADD COLUMN " + columnName + " " + columnDefinition);
+        } catch (Exception ignored) {}
+    }
+
 
     public void insertSampleMealsIfEmpty() {
 
         SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_INSTRUCTIONS, "TEXT DEFAULT ''");
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_DAY, "TEXT DEFAULT 'MONDAY'");
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_DATE, "TEXT DEFAULT ''");
 
         Cursor cursor = db.rawQuery(
                 "SELECT COUNT(*) FROM " + DatabaseHelper.TABLE_MEALS,
@@ -163,6 +172,10 @@ public class MealPersistant {
     }
 
     private void ensureNewMealsInserted(SQLiteDatabase db) {
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_INSTRUCTIONS, "TEXT DEFAULT ''");
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_DAY, "TEXT DEFAULT 'MONDAY'");
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_DATE, "TEXT DEFAULT ''");
+
         insertMealIfNotExists(db, "Falafel Bowl", 22.0, 4.6, "falefel_bawl",
                 "falafel, chickpeas, tahini sauce, cucumber, pita bread",
                 "Vegan,Vegetarian", "WEDNESDAY", 650, 25, 45, 60, 1, 1, 1);
@@ -200,6 +213,9 @@ public class MealPersistant {
         List<Meal> mealList = new ArrayList<>();
 
         SQLiteDatabase db = dbHelper.getReadableDatabase();
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_INSTRUCTIONS, "TEXT DEFAULT ''");
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_DAY, "TEXT DEFAULT 'MONDAY'");
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_DATE, "TEXT DEFAULT ''");
 
         Cursor cursor = db.rawQuery(
                 "SELECT * FROM " + DatabaseHelper.TABLE_MEALS,
@@ -242,6 +258,13 @@ public class MealPersistant {
                 try {
                     dayOfWeek = cursor.getString(
                             cursor.getColumnIndexOrThrow(DatabaseHelper.COL_MEAL_DAY)
+                    );
+                } catch (Exception ignored) {}
+
+                String instructions = "";
+                try {
+                    instructions = cursor.getString(
+                            cursor.getColumnIndexOrThrow(DatabaseHelper.COL_MEAL_INSTRUCTIONS)
                     );
                 } catch (Exception ignored) {}
 
@@ -289,6 +312,7 @@ public class MealPersistant {
                         dietType,
                         dayOfWeek,
                         "",
+                        instructions,
                         calories,
                         fat,
                         protein,
@@ -310,9 +334,25 @@ public class MealPersistant {
         return mealList;
     }
 
+    public Meal getMealById(int mealId) {
+        List<Meal> meals = getAllMeals();
+        if (meals != null) {
+            for (Meal m : meals) {
+                if (m.getId() == mealId) {
+                    return m;
+                }
+            }
+        }
+        return null;
+    }
+
 
     private void seedAllRecipes(SQLiteDatabase db) {
-        seedRecipeForMeal(db, "Risotto", new String[][]{
+        ensureColumnExists(db, DatabaseHelper.TABLE_MEALS, DatabaseHelper.COL_MEAL_INSTRUCTIONS, "TEXT DEFAULT ''");
+
+        seedRecipeForMeal(db, "Risotto",
+                "1. Heat butter in a pan and sauté chopped onions and sliced mushrooms until tender.\n2. Add Arborio rice and toast for 2 minutes.\n3. Slowly pour in hot water or broth, stirring continuously until absorbed.\n4. Stir in grated Parmesan cheese and serve creamy and hot.",
+                new String[][]{
                 {"Arborio rice", "200", "g", "3.50"},
                 {"Parmesan cheese", "50", "g", "4.00"},
                 {"Butter", "30", "g", "2.00"},
@@ -320,7 +360,9 @@ public class MealPersistant {
                 {"Water", "400", "ml", "0.00"}
         });
 
-        seedRecipeForMeal(db, "Chicken Alfredo", new String[][]{
+        seedRecipeForMeal(db, "Chicken Alfredo",
+                "1. Season chicken breasts and sear in a pan until golden and cooked through.\n2. Slice chicken into strips.\n3. Boil pasta in salted water until al dente.\n4. Melt butter with minced garlic, add heavy cream and Parmesan cheese to form a smooth sauce.\n5. Combine pasta, sauce, and chicken strips.",
+                new String[][]{
                 {"Chicken breast", "250", "g", "5.00"},
                 {"Pasta", "200", "g", "2.50"},
                 {"Parmesan cheese", "60", "g", "4.00"},
@@ -328,14 +370,18 @@ public class MealPersistant {
                 {"Garlic", "2", "cloves", "0.50"}
         });
 
-        seedRecipeForMeal(db, "Pasta Carbonara", new String[][]{
+        seedRecipeForMeal(db, "Pasta Carbonara",
+                "1. Boil spaghetti in salted water.\n2. Crisp pancetta in a pan over medium heat.\n3. Whisk egg yolks with grated Parmesan cheese.\n4. Toss hot pasta with pancetta, then quickly mix in egg mixture off the heat to create a silky sauce.",
+                new String[][]{
                 {"Spaghetti", "200", "g", "2.50"},
                 {"Pancetta", "100", "g", "4.50"},
                 {"Egg yolk", "2", "pcs", "1.50"},
                 {"Parmesan cheese", "50", "g", "3.50"}
         });
 
-        seedRecipeForMeal(db, "Falafel Bowl", new String[][]{
+        seedRecipeForMeal(db, "Falafel Bowl",
+                "1. Bake or fry falafel balls until crispy and golden.\n2. Warm pita bread and slice fresh cucumber.\n3. Arrange chickpeas, falafel, and cucumber in a bowl.\n4. Drizzle generously with creamy tahini sauce.",
+                new String[][]{
                 {"Falafel balls", "4", "pcs", "4.00"},
                 {"Tahini sauce", "50", "ml", "2.00"},
                 {"Cucumber", "1", "pc", "1.00"},
@@ -343,14 +389,18 @@ public class MealPersistant {
                 {"Chickpeas", "100", "g", "2.50"}
         });
 
-        seedRecipeForMeal(db, "Grilled Salmon", new String[][]{
+        seedRecipeForMeal(db, "Grilled Salmon",
+                "1. Season salmon fillet with salt, pepper, garlic, and fresh lemon juice.\n2. Grill or pan-sear salmon for 4-5 minutes per side until flaky.\n3. Sauté asparagus in olive oil.\n4. Serve salmon with asparagus and fresh lemon wedges.",
+                new String[][]{
                 {"Salmon fillet", "300", "g", "9.00"},
                 {"Lemon", "1", "pcs", "0.75"},
                 {"Garlic", "2", "cloves", "0.50"},
                 {"Asparagus", "150", "g", "3.50"}
         });
 
-        seedRecipeForMeal(db, "Quinoa Salad", new String[][]{
+        seedRecipeForMeal(db, "Quinoa Salad",
+                "1. Rinse and cook quinoa in boiling water for 15 minutes, then cool.\n2. Dice bell peppers, cherry tomatoes, and red onion.\n3. Toss quinoa with fresh vegetables and crumbled feta cheese.\n4. Whisk lemon dressing and pour over salad.",
+                new String[][]{
                 {"Quinoa", "150", "g", "3.50"},
                 {"Bell peppers", "1", "pc", "1.50"},
                 {"Cherry tomatoes", "80", "g", "2.00"},
@@ -358,14 +408,18 @@ public class MealPersistant {
                 {"Lemon dressing", "30", "ml", "1.50"}
         });
 
-        seedRecipeForMeal(db, "Steak Frites", new String[][]{
+        seedRecipeForMeal(db, "Steak Frites",
+                "1. Cut potatoes into fries and bake or fry until crispy.\n2. Season beef steak with salt, pepper, garlic, and rosemary.\n3. Sear steak in a hot skillet with melted butter to desired doneness.\n4. Serve steak alongside crispy fries.",
+                new String[][]{
                 {"Beef steak", "350", "g", "12.00"},
                 {"Potatoes", "300", "g", "1.50"},
                 {"Butter", "40", "g", "2.00"},
                 {"Garlic", "2", "cloves", "0.50"}
         });
 
-        seedRecipeForMeal(db, "Tofu Bowl", new String[][]{
+        seedRecipeForMeal(db, "Tofu Bowl",
+                "1. Press firm tofu, dice into cubes, and toss in soy sauce and sesame seeds.\n2. Pan-fry tofu cubes until crispy on all sides.\n3. Steam broccoli and cook brown rice.\n4. Assemble rice, edamame, broccoli, and crispy tofu in a bowl.",
+                new String[][]{
                 {"Firm tofu", "200", "g", "4.50"},
                 {"Brown rice", "150", "g", "2.50"},
                 {"Edamame", "80", "g", "3.00"},
@@ -373,14 +427,18 @@ public class MealPersistant {
                 {"Broccoli", "100", "g", "2.00"}
         });
 
-        seedRecipeForMeal(db, "Margherita Pizza", new String[][]{
+        seedRecipeForMeal(db, "Margherita Pizza",
+                "1. Roll out pizza dough onto a baking tray.\n2. Spread tomato sauce evenly over dough and top with fresh mozzarella cheese slices.\n3. Bake at high heat until crust is golden and cheese is bubbly.\n4. Garnish with fresh basil leaves.",
+                new String[][]{
                 {"Pizza dough", "1", "pc", "3.00"},
                 {"Tomato sauce", "100", "ml", "1.50"},
                 {"Mozzarella cheese", "150", "g", "4.00"},
                 {"Fresh basil", "10", "g", "1.00"}
         });
 
-        seedRecipeForMeal(db, "Roast Chicken", new String[][]{
+        seedRecipeForMeal(db, "Roast Chicken",
+                "1. Season whole chicken with rosemary, garlic, salt, and olive oil.\n2. Chop potatoes and carrots and place around chicken in a roasting pan.\n3. Roast in oven at 200°C for 1 hour until chicken is cooked through and skin is crispy.",
+                new String[][]{
                 {"Whole chicken", "1", "pc", "8.00"},
                 {"Potatoes", "400", "g", "2.00"},
                 {"Carrots", "200", "g", "1.50"},
@@ -388,7 +446,7 @@ public class MealPersistant {
         });
     }
 
-    private void seedRecipeForMeal(SQLiteDatabase db, String mealName, String[][] ingredientsData) {
+    private void seedRecipeForMeal(SQLiteDatabase db, String mealName, String instructions, String[][] ingredientsData) {
         Cursor cursor = db.rawQuery(
                 "SELECT id FROM meals WHERE name = ?",
                 new String[]{mealName}
@@ -402,9 +460,12 @@ public class MealPersistant {
         int mealId = cursor.getInt(0);
         cursor.close();
 
-        // Ensure meal has_recipe is 1
+        // Ensure meal has_recipe is 1 and set cooking_steps
         ContentValues mealValues = new ContentValues();
         mealValues.put("has_recipe", 1);
+        if (instructions != null && !instructions.isEmpty()) {
+            mealValues.put("cooking_steps", instructions);
+        }
         db.update("meals", mealValues, "id = ?", new String[]{String.valueOf(mealId)});
 
         // Check if ingredients already exist

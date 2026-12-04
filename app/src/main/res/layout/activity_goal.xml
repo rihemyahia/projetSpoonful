@@ -4,9 +4,23 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:background="@android:color/white"
+    android:padding="0dp"
+    android:background="@color/sh_surface"
     android:gravity="center_horizontal">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
 
     <!-- Step Indicators (Circle 3 Active) -->
     <LinearLayout
@@ -14,7 +28,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layout_marginTop="24dp"
-        android:layout_marginBottom="32dp">
+        android:layout_marginBottom="24dp">
 
         <TextView
             android:layout_width="32dp"
@@ -63,7 +77,7 @@
         android:text="@string/goals_subtitle"
         android:textSize="14sp"
         android:textColor="#666666"
-        android:layout_marginBottom="36dp" />
+        android:layout_marginBottom="20dp" />
 
     <!-- Goal Options Grid -->
     <GridLayout
@@ -79,7 +93,7 @@
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_columnWeight="1"
-            android:layout_margin="6dp"
+            android:layout_margin="4dp"
             android:text="@string/goals_lose_weight"
             android:textColor="@android:color/black"
             app:strokeColor="#CCCCCC"
@@ -92,7 +106,7 @@
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_columnWeight="1"
-            android:layout_margin="6dp"
+            android:layout_margin="4dp"
             android:text="@string/goals_maintain"
             android:textColor="@android:color/black"
             app:strokeColor="#CCCCCC"
@@ -105,7 +119,7 @@
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_columnWeight="1"
-            android:layout_margin="6dp"
+            android:layout_margin="4dp"
             android:text="@string/goals_gain_muscle"
             android:textColor="@android:color/black"
             app:strokeColor="#CCCCCC"
@@ -118,7 +132,7 @@
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_columnWeight="1"
-            android:layout_margin="6dp"
+            android:layout_margin="4dp"
             android:text="@string/goals_eat_healthy"
             android:textColor="@android:color/black"
             app:strokeColor="#CCCCCC"
@@ -126,16 +140,137 @@
             app:cornerRadius="12dp" />
     </GridLayout>
 
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:cardBackgroundColor="@color/sh_card"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/sh_divider"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/nutrition_profile_title"
+                android:textColor="@color/sh_ink"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="14dp"
+                android:text="@string/nutrition_profile_subtitle"
+                android:textColor="@color/sh_ink_soft"
+                android:textSize="13sp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:hint="@string/nutrition_age"
+                app:boxBackgroundMode="outline"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputAge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:text="@string/nutrition_sex_prompt"
+                android:textColor="@color/sh_ink_soft"
+                android:textSize="12sp" />
+            <Spinner
+                android:id="@+id/spinnerSex"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_rounded_input"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:hint="@string/nutrition_height"
+                app:boxBackgroundMode="outline"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputHeight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:hint="@string/nutrition_weight"
+                app:boxBackgroundMode="outline"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputWeight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:text="@string/nutrition_activity_prompt"
+                android:textColor="@color/sh_ink_soft"
+                android:textSize="12sp" />
+            <Spinner
+                android:id="@+id/spinnerActivity"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_rounded_input"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
     <View
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_height="8dp" />
 
     <!-- Bottom Navigation (Previous & Finish/Start) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
         android:layout_marginBottom="16dp">
 
         <com.google.android.material.button.MaterialButton

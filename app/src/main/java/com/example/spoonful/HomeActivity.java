@@ -4,11 +4,14 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.core.view.GravityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -49,6 +52,15 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         final String userEmail = email;
+        DrawerLayout drawer = findViewById(R.id.homeDrawer);
+        findViewById(R.id.btnOpenHomeDrawer).setOnClickListener(v -> drawer.openDrawer(GravityCompat.START));
+        bindDrawerItem(drawer, R.id.drawer_nav_home, R.id.nav_home, userEmail);
+        bindDrawerItem(drawer, R.id.drawer_nav_recipe, R.id.nav_recipe, userEmail);
+        bindDrawerItem(drawer, R.id.drawer_nav_orders, R.id.nav_orders, userEmail);
+        bindDrawerItem(drawer, R.id.drawer_nav_cart, R.id.nav_cart, userEmail);
+        bindDrawerItem(drawer, R.id.drawer_nav_pantry, R.id.nav_pantry, userEmail);
+        bindDrawerItem(drawer, R.id.drawer_nav_progress, R.id.nav_progress, userEmail);
+        bindDrawerItem(drawer, R.id.drawer_nav_profile, R.id.nav_profile, userEmail);
         findViewById(R.id.btnEditDelivery).setOnClickListener(v ->
                 startActivity(new Intent(this, LocationActivity.class)
                         .putExtra("prenom", getIntent().getStringExtra("prenom"))
@@ -59,6 +71,14 @@ public class HomeActivity extends AppCompatActivity {
             nav = findViewById(R.id.bottomNavigation);
         }
         BottomNavHelper.setupBottomNav(this, nav, R.id.nav_home, userEmail);
+    }
+
+    private void bindDrawerItem(DrawerLayout drawer, int viewId, int destinationId, String email) {
+        View item = findViewById(viewId);
+        item.setOnClickListener(v -> {
+            drawer.closeDrawer(GravityCompat.START);
+            BottomNavHelper.navigateTo(this, destinationId, email);
+        });
     }
 
     private String getDayNameFromCalendar(int calendarDayOfWeek) {

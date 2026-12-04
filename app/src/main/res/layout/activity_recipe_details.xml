@@ -121,6 +121,31 @@
             android:paddingHorizontal="12dp"
             android:paddingTop="8dp" />
 
+        <!-- Instructions heading -->
+        <TextView
+            android:id="@+id/tvInstructionsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="28dp"
+            android:text="@string/recipe_instructions_title"
+            android:textColor="#211B1B"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Instructions content -->
+        <TextView
+            android:id="@+id/tvRecipeInstructions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#444444"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
         <!-- Add Selected Ingredients to Cart Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddToCart"

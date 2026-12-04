@@ -25,13 +25,22 @@ public class RecipeChecklistAdapter extends RecyclerView.Adapter<RecipeChecklist
 
     public RecipeChecklistAdapter(
             List<RecipeIngredient> ingredients,
-            int newServings) {
+            int newServings,
+            Set<RecipeIngredient> initiallySelected) {
 
         this.ingredients = ingredients;
         this.newServings = newServings;
-        if (ingredients != null) {
+        if (initiallySelected != null) {
+            this.selectedIngredients.addAll(initiallySelected);
+        } else if (ingredients != null) {
             this.selectedIngredients.addAll(ingredients);
         }
+    }
+
+    public RecipeChecklistAdapter(
+            List<RecipeIngredient> ingredients,
+            int newServings) {
+        this(ingredients, newServings, null);
     }
 
     public List<RecipeIngredient> getSelectedIngredients() {

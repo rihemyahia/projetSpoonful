@@ -19,6 +19,7 @@ public class Meal {
     private String dietType;
     private String dayOfWeek;
     private String dateStr;
+    private String instructions;
 
     private int calories;
     private int fatPercent;
@@ -28,7 +29,7 @@ public class Meal {
 
     public Meal(int id, String name, double price, double rating,
                 String imageName, String ingredients, String dietType,
-                String dayOfWeek, String dateStr,
+                String dayOfWeek, String dateStr, String instructions,
                 int calories, int fatPercent, int proteinPercent,
                 int carbPercent, boolean forSale, boolean hasRecipe,
                 int originalServings) {
@@ -42,6 +43,7 @@ public class Meal {
         this.dietType = dietType;
         this.dayOfWeek = dayOfWeek != null ? dayOfWeek : "MONDAY";
         this.dateStr = dateStr != null ? dateStr : "";
+        this.instructions = instructions != null ? instructions : "";
         this.calories = calories;
         this.fatPercent = fatPercent;
         this.proteinPercent = proteinPercent;
@@ -49,6 +51,17 @@ public class Meal {
         this.forSale = forSale;
         this.hasRecipe = hasRecipe;
         this.originalServings = originalServings;
+    }
+
+    public Meal(int id, String name, double price, double rating,
+                String imageName, String ingredients, String dietType,
+                String dayOfWeek, String dateStr,
+                int calories, int fatPercent, int proteinPercent,
+                int carbPercent, boolean forSale, boolean hasRecipe,
+                int originalServings) {
+
+        this(id, name, price, rating, imageName, ingredients, dietType, dayOfWeek, dateStr, "",
+                calories, fatPercent, proteinPercent, carbPercent, forSale, hasRecipe, originalServings);
     }
 
 
@@ -100,6 +113,10 @@ public class Meal {
 
     public String getDateStr() {
         return dateStr;
+    }
+
+    public String getInstructions() {
+        return instructions != null ? instructions : "";
     }
 
     public int getCalories() {

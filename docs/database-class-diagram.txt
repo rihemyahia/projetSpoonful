@@ -1,0 +1,129 @@
+@startuml SpoonfulDatabase
+title Spoonful Database Class Diagram
+
+hide methods
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class users <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  nom : TEXT <<NOT NULL>>
+  prenom : TEXT <<NOT NULL>>
+  email : TEXT <<NOT NULL, UNIQUE>>
+  password : TEXT <<NOT NULL>>
+}
+
+class settings <<table>> {
+  +setting_key : TEXT <<PK>>
+  +user_id : INTEGER <<PK, FK>>
+  setting_value : TEXT
+}
+
+class subjects <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  name : TEXT <<NOT NULL>>
+  code : TEXT <<NOT NULL>>
+  teacher : TEXT
+  description : TEXT
+  user_id : INTEGER <<FK, NOT NULL>>
+}
+
+class meals <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  name : TEXT
+  price : REAL
+  rating : REAL
+  image_name : TEXT
+  ingredients : TEXT
+  diet_type : TEXT
+  day_of_week : TEXT
+  date_str : TEXT
+  cooking_steps : TEXT
+  calories : INTEGER
+  fat_percent : INTEGER
+  protein_percent : INTEGER
+  carb_percent : INTEGER
+  for_sale : INTEGER
+  has_recipe : INTEGER
+  original_servings : INTEGER
+}
+
+class recipe_ingredients <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  meal_id : INTEGER <<FK, NOT NULL>>
+  name : TEXT <<NOT NULL>>
+  quantity : REAL <<NOT NULL>>
+  unit : TEXT <<NOT NULL>>
+  price : REAL
+}
+
+class cart <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  user_id : INTEGER <<FK, NOT NULL>>
+  meal_id : INTEGER
+  meal_name : TEXT <<NOT NULL>>
+  price : REAL <<NOT NULL>>
+  image_name : TEXT
+  quantity : INTEGER
+  is_ingredient : INTEGER
+  ingredient_name : TEXT
+  ingredient_qty : REAL
+  unit : TEXT
+}
+
+class pantry <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  user_id : INTEGER <<FK, NOT NULL>>
+  ingredient_name : TEXT <<NOT NULL>>
+  quantity : REAL <<NOT NULL>>
+  unit : TEXT <<NOT NULL>>
+}
+
+class user_orders <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  user_id : INTEGER <<FK, NOT NULL>>
+  order_date : TEXT <<NOT NULL>>
+  total_price : REAL <<NOT NULL>>
+  status : TEXT <<NOT NULL>>
+}
+
+class order_items <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  order_id : INTEGER <<FK, NOT NULL>>
+  meal_id : INTEGER <<FK, NOT NULL>>
+  quantity : INTEGER <<NOT NULL>>
+  unit_price : REAL <<NOT NULL>>
+}
+
+class order_ingredients <<table>> {
+  +id : INTEGER <<PK, AUTOINCREMENT>>
+  order_id : INTEGER <<FK, NOT NULL>>
+  meal_id : INTEGER
+  meal_name : TEXT <<NOT NULL>>
+  ingredient_name : TEXT <<NOT NULL>>
+  quantity : REAL <<NOT NULL>>
+  unit : TEXT <<NOT NULL>>
+  price : REAL <<NOT NULL>>
+}
+
+users "1" -- "0..*" settings : user_id
+users "1" -- "0..*" subjects : user_id
+users "1" -- "0..*" cart : user_id
+users "1" -- "0..*" pantry : user_id
+users "1" -- "0..*" user_orders : user_id
+meals "1" -- "0..*" recipe_ingredients : meal_id
+user_orders "1" -- "0..*" order_items : order_id
+meals "1" -- "0..*" order_items : meal_id
+user_orders "1" -- "0..*" order_ingredients : order_id
+
+note right of cart
+  cart.meal_id stores a meal ID but
+  DatabaseHelper does not declare it as an FK.
+end note
+
+note right of order_ingredients
+  order_ingredients.meal_id is stored without
+  a declared FK in DatabaseHelper.
+end note
+
+@enduml

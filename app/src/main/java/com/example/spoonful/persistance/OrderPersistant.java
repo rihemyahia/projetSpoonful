@@ -242,6 +242,35 @@ public class OrderPersistant {
         return orders;
     }
 
+    public List<Order> getOrdersForUserOnDate(String email, String datePrefix) {
+        List<Order> orders = new ArrayList<>();
+        if (email == null || email.trim().isEmpty() || datePrefix == null) return orders;
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor userCursor = db.rawQuery("SELECT " + DatabaseHelper.COL_ID + " FROM "
+                + DatabaseHelper.TABLE_USERS + " WHERE LOWER(" + DatabaseHelper.COL_EMAIL
+                + ") = ? LIMIT 1", new String[]{email.trim().toLowerCase(Locale.ROOT)});
+        int userId = userCursor.moveToFirst() ? userCursor.getInt(0) : -1;
+        userCursor.close();
+        if (userId == -1) {
+            db.close();
+            return orders;
+        }
+        Cursor cursor = db.rawQuery("SELECT * FROM " + DatabaseHelper.TABLE_USER_ORDERS
+                        + " WHERE " + DatabaseHelper.COL_ORDER_USER + " = ? AND "
+                        + DatabaseHelper.COL_ORDER_DATE + " LIKE ? ORDER BY "
+                        + DatabaseHelper.COL_ORDER_DATE + " DESC",
+                new String[]{String.valueOf(userId), datePrefix + "%"});
+        while (cursor.moveToNext()) {
+            orders.add(new Order(cursor.getInt(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ORDER_ID)),
+                    email, cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ORDER_DATE)),
+                    cursor.getDouble(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ORDER_TOTAL)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(DatabaseHelper.COL_ORDER_STATUS))));
+        }
+        cursor.close();
+        db.close();
+        return orders;
+    }
+
 
     // Retrieve the normal meals belonging to one order
     public List<OrderItem> getOrderItems(int orderId) {

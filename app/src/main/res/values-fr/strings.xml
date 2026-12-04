@@ -17,7 +17,13 @@
     <string name="intro_subtitle_4">Moins de préparation, moins de gaspillage, plus de saveur.</string>
     <string name="intro_start">Commencer</string>
     <string name="intro_get_started">Commencer</string>
-
+    <string name="nav_pantry">Réserve</string>
+    <string name="pantry_title">Ma réserve</string>
+    <string name="pantry_subtitle">Suivez les ingrédients que vous avez chez vous.</string>
+    <string name="pantry_add">+ Ajouter un ingrédient</string>
+    <string name="pantry_empty">Votre réserve est vide. Ajoutez votre premier ingrédient !</string>
+    <string name="pantry_edit">Modifier</string>
+    <string name="pantry_delete">Supprimer</string>
     <!-- Login -->
     <string name="login_logo_desc">Logo de l\'application</string>
     <string name="login_welcome">Bon retour parmi nous</string>
@@ -27,6 +33,10 @@
     <string name="login_password_label">Mot de passe</string>
     <string name="login_forgot">Mot de passe oublié ?</string>
     <string name="login_button">Se connecter</string>
+    <string name="pantry_ready_title">Prêt à cuisiner</string>
+    <string name="pantry_ready_empty">Aucune recette prête pour le moment.</string>
+    <string name="pantry_almost_title">Presque prêt</string>
+    <string name="pantry_almost_empty">Aucune recette presque prête pour le moment.</string>
     <string name="login_or">ou</string>
     <string name="login_google">Continuer avec Google</string>
     <string name="login_new_here">Nouveau ici ?</string>
@@ -97,6 +107,36 @@
     <string name="goals_maintain">Maintenir son poids</string>
     <string name="goals_gain_muscle">Prendre du muscle</string>
     <string name="goals_eat_healthy">Manger plus sainement</string>
+    <string name="nutrition_profile_title">Informations personnelles pour les objectifs quotidiens</string>
+    <string name="nutrition_profile_subtitle">Utilisées pour estimer vos objectifs nutritionnels quotidiens.</string>
+    <string name="nutrition_age">Âge (ans)</string>
+    <string name="nutrition_height">Taille (cm)</string>
+    <string name="nutrition_weight">Poids actuel (kg)</string>
+    <string name="nutrition_sex_prompt">Sélectionner le sexe</string>
+    <string name="nutrition_activity_prompt">Sélectionner le niveau d’activité</string>
+    <string name="nutrition_missing">Complétez les informations et choisissez un objectif de poids pour calculer les objectifs.</string>
+    <string name="nutrition_sex_male">Homme</string>
+    <string name="nutrition_sex_female">Femme</string>
+    <string name="nutrition_activity_sedentary">Sédentaire</string>
+    <string name="nutrition_activity_light">Légèrement actif</string>
+    <string name="nutrition_activity_moderate">Modérément actif</string>
+    <string name="nutrition_activity_high">Très actif</string>
+    <string name="nutrition_activity_very_high">Extrêmement actif</string>
+    <string-array name="nutrition_sex_options"><item>@string/nutrition_sex_prompt</item><item>@string/nutrition_sex_male</item><item>@string/nutrition_sex_female</item></string-array>
+    <string-array name="nutrition_activity_options"><item>@string/nutrition_activity_prompt</item><item>@string/nutrition_activity_sedentary</item><item>@string/nutrition_activity_light</item><item>@string/nutrition_activity_moderate</item><item>@string/nutrition_activity_high</item><item>@string/nutrition_activity_very_high</item></string-array>
+    <string name="progress_target_unavailable">Objectifs quotidiens indisponibles : complétez votre profil.</string>
+    <string name="progress_target_line">Objectif quotidien : %1$d kcal</string>
+    <string name="progress_calories_line">%1$d / %2$d kcal (%3$d%%)</string>
+    <string name="progress_calories_goal_line">Objectif pour %1$s : %2$d kcal · %3$d consommées (%4$d%%)</string>
+    <string name="progress_macro_line">%1$d g / %2$d g (%3$d%%)</string>
+    <string name="progress_macro_no_target">%1$d g consommés</string>
+    <string name="progress_macro_compact">%1$d / %2$d g</string>
+    <string name="nav_menu_open">Ouvrir le menu de navigation</string>
+    <string name="nav_menu_title">Navigation Spoonful</string>
+    <string name="progress_invalid_weight">Saisissez un poids valide en kilogrammes.</string>
+    <string name="progress_track_weight_title">Enregistrer un poids</string>
+    <string name="progress_weight_input_hint">Poids actuel</string>
+    <string name="progress_weight_saved">Poids mis à jour.</string>
 
     <!-- Orders -->
     <string name="orders_title">Mes Commandes</string>
@@ -136,6 +176,7 @@
     <string name="order_details_price">Prix : %1$.2f DT</string>
 
     <!-- Recipe Details -->
+    <string name="recipe_instructions_title">Instructions de préparation</string>
     <string name="recipe_back_desc">Retour</string>
     <string name="recipe_image_desc">Image de la recette</string>
     <string name="recipe_default_name">Nom de la recette</string>
@@ -184,6 +225,7 @@
     <string name="nav_cart">Panier</string>
     <string name="nav_orders">Commandes</string>
     <string name="nav_profile">Profil</string>
+    <string name="nav_more">Plus</string>
 
     <!-- Messages / Toasts -->
     <string name="toast_past_date">Vous ne pouvez pas sélectionner une date passée pour la livraison</string>

@@ -397,6 +397,38 @@ public class UserPersistant {
         return getUserGoals(null);
     }
 
+    public void saveNutritionProfile(String email, String age, String sex,
+                                     String heightCm, String weightKg,
+                                     String activityLevel) {
+        int userId = getUserId(email);
+        if (userId == -1) return;
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        try {
+            putUserSetting(db, userId, "nutrition_age", age);
+            putUserSetting(db, userId, "nutrition_sex", sex);
+            putUserSetting(db, userId, "nutrition_height_cm", heightCm);
+            putUserSetting(db, userId, "nutrition_weight_kg", weightKg);
+            putUserSetting(db, userId, "nutrition_activity", activityLevel);
+        } finally {
+            db.close();
+        }
+    }
+
+    public void saveNutritionWeight(String email, String weightKg) {
+        int userId = getUserId(email);
+        if (userId == -1) return;
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        try {
+            putUserSetting(db, userId, "nutrition_weight_kg", weightKg);
+        } finally {
+            db.close();
+        }
+    }
+
+    public String getNutritionSetting(String email, String key) {
+        return getUserSettingValue(email, key);
+    }
+
     // Check whether the user has completed their profile
     public boolean isUserConfigured(String email) {
 

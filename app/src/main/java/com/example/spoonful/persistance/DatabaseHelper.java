@@ -8,7 +8,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // Database
     public static final String DB_NAME = "spooneful.db";
-    public static final int DB_VERSION = 22;
+    public static final int DB_VERSION = 24;
 
     // Tables
     public static final String TABLE_RECIPE_INGREDIENTS = "recipe_ingredients";
@@ -20,6 +20,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String TABLE_USER_ORDERS = "user_orders";
     public static final String TABLE_ORDER_ITEMS = "order_items";
     public static final String TABLE_ORDER_INGREDIENTS = "order_ingredients";
+    public static final String TABLE_USER_PANTRY = "pantry";
 
     // Recipe ingredients columns
     public static final String COL_RECIPE_INGREDIENT_ID = "id";
@@ -50,6 +51,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_CART_INGREDIENT_QTY = "ingredient_qty";
     public static final String COL_CART_UNIT = "unit";
 
+    // Pantry columns
+    public static final String COL_PANTRY_ID = "id";
+    public static final String COL_PANTRY_USER_ID = "user_id";
+    public static final String COL_PANTRY_INGREDIENT_NAME = "ingredient_name";
+    public static final String COL_PANTRY_QUANTITY = "quantity";
+    public static final String COL_PANTRY_UNIT = "unit";
+
     // Meal columns
     public static final String COL_MEAL_ID = "id";
     public static final String COL_MEAL_NAME = "name";
@@ -60,6 +68,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_MEAL_DIET = "diet_type";
     public static final String COL_MEAL_DAY = "day_of_week";
     public static final String COL_MEAL_DATE = "date_str";
+    public static final String COL_MEAL_INSTRUCTIONS = "cooking_steps";
 
     // Meal type columns
     public static final String COL_MEAL_FOR_SALE = "for_sale";
@@ -155,6 +164,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(sqlSettings);
     }
 
+    // Create pantry table linked via user_id foreign key
+    private void createPantryTable(SQLiteDatabase db) {
+        String sql = "CREATE TABLE IF NOT EXISTS " + TABLE_USER_PANTRY + " (" +
+                COL_PANTRY_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_PANTRY_USER_ID + " INTEGER NOT NULL, " +
+                COL_PANTRY_INGREDIENT_NAME + " TEXT NOT NULL, " +
+                COL_PANTRY_QUANTITY + " REAL NOT NULL, " +
+                COL_PANTRY_UNIT + " TEXT NOT NULL, " +
+                "FOREIGN KEY(" + COL_PANTRY_USER_ID + ") REFERENCES " +
+                TABLE_USERS + "(" + COL_ID + ") ON DELETE CASCADE)";
+        db.execSQL(sql);
+    }
+
 
     @Override
     public void onCreate(SQLiteDatabase db) {
@@ -202,6 +224,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         // 9. Table order ingredients
         createOrderIngredientsTable(db);
+
+        // 10. Table pantry
+        createPantryTable(db);
     }
 
 
@@ -218,6 +243,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COL_MEAL_DIET + " TEXT, " +
                 COL_MEAL_DAY + " TEXT DEFAULT 'MONDAY', " +
                 COL_MEAL_DATE + " TEXT DEFAULT '', " +
+                COL_MEAL_INSTRUCTIONS + " TEXT DEFAULT '', " +
                 COL_CALORIES + " INTEGER DEFAULT 1284, " +
                 COL_FAT_PERCENT + " INTEGER DEFAULT 29, " +
                 COL_PROTEIN_PERCENT + " INTEGER DEFAULT 65, " +
@@ -522,6 +548,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         " ADD COLUMN " + COL_MEAL_DATE +
                         " TEXT DEFAULT ''");
             } catch (Exception ignored) {}
+        }
+
+        // Version 22 -> Version 23: Add cooking_steps to meals table & pantry table
+        if (oldVersion < 23) {
+            try {
+                db.execSQL("ALTER TABLE " + TABLE_MEALS +
+                        " ADD COLUMN " + COL_MEAL_INSTRUCTIONS +
+                        " TEXT DEFAULT ''");
+            } catch (Exception ignored) {}
+            createPantryTable(db);
+        }
+
+        // Version 23 -> Version 24: Create pantry table
+        if (oldVersion < 24) {
+            createPantryTable(db);
         }
     }
 }

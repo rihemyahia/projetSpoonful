@@ -85,6 +85,7 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
             intent.putExtra("meal_image", meal.getImageName());
             intent.putExtra("meal_ingredients", meal.getIngredients());
             intent.putExtra("meal_diet", meal.getDietType());
+            intent.putExtra("meal_instructions", meal.getInstructions());
 
             intent.putExtra("meal_price", meal.getPrice());
             intent.putExtra("meal_rating", meal.getRating());

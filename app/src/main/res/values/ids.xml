@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <item name="nav_home" type="id" />
+    <item name="nav_recipe" type="id" />
     <item name="nav_profile" type="id" />
+    <item name="nav_progress" type="id" />
+    <item name="nav_pantry" type="id" />
+    <item name="nav_cart" type="id" />
+    <item name="nav_orders" type="id" />
+    <item name="nav_more" type="id" />
 </resources>

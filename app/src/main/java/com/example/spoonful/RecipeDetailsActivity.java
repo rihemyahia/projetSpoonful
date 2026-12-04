@@ -2,6 +2,7 @@ package com.example.spoonful;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -17,9 +18,12 @@ import com.example.spoonful.Model.Meal;
 import com.example.spoonful.Model.RecipeIngredient;
 import com.example.spoonful.persistance.CartPersistant;
 import com.example.spoonful.persistance.RecipeIngredientPersistant;
+import com.example.spoonful.persistance.RecipeRecommendationPersistant;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class RecipeDetailsActivity extends AppCompatActivity {
 
@@ -27,6 +31,8 @@ public class RecipeDetailsActivity extends AppCompatActivity {
     private TextView tvRecipeDetailName;
     private TextView tvRecipeDescription;
     private TextView tvServings;
+    private TextView tvInstructionsTitle;
+    private TextView tvRecipeInstructions;
 
     private ImageButton btnBack;
     private ImageButton btnMinus;
@@ -59,6 +65,8 @@ public class RecipeDetailsActivity extends AppCompatActivity {
         tvRecipeDetailName = findViewById(R.id.tvRecipeDetailName);
         tvRecipeDescription = findViewById(R.id.tvRecipeDescription);
         tvServings = findViewById(R.id.tvServings);
+        tvInstructionsTitle = findViewById(R.id.tvInstructionsTitle);
+        tvRecipeInstructions = findViewById(R.id.tvRecipeInstructions);
 
         btnBack = findViewById(R.id.btnBack);
         btnMinus = findViewById(R.id.btnMinus);
@@ -80,6 +88,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
         String image = getIntent().getStringExtra("meal_image");
         String ingredients = getIntent().getStringExtra("meal_ingredients");
         String diet = getIntent().getStringExtra("meal_diet");
+        String instructions = getIntent().getStringExtra("meal_instructions");
 
         double price = getIntent().getDoubleExtra("meal_price", 0);
         double rating = getIntent().getDoubleExtra("meal_rating", 0);
@@ -110,6 +119,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
                 diet,
                 "MONDAY",
                 "",
+                instructions,
                 calories,
                 fat,
                 protein,
@@ -127,6 +137,18 @@ public class RecipeDetailsActivity extends AppCompatActivity {
         if (tvRecipeDetailName != null) tvRecipeDetailName.setText(meal.getName());
 
         if (tvRecipeDescription != null) tvRecipeDescription.setText(meal.getIngredients());
+
+        String instructions = meal.getInstructions();
+        if (instructions != null && !instructions.trim().isEmpty()) {
+            if (tvInstructionsTitle != null) tvInstructionsTitle.setVisibility(View.VISIBLE);
+            if (tvRecipeInstructions != null) {
+                tvRecipeInstructions.setText(instructions);
+                tvRecipeInstructions.setVisibility(View.VISIBLE);
+            }
+        } else {
+            if (tvInstructionsTitle != null) tvInstructionsTitle.setVisibility(View.GONE);
+            if (tvRecipeInstructions != null) tvRecipeInstructions.setVisibility(View.GONE);
+        }
 
         int imageResource = getResources().getIdentifier(
                 meal.getImageName(),
@@ -149,9 +171,31 @@ public class RecipeDetailsActivity extends AppCompatActivity {
         List<RecipeIngredient> ingredients =
                 persistant.getIngredientsByMeal(meal);
 
+        boolean fromPantry = getIntent().getBooleanExtra("from_pantry", false);
+        Set<RecipeIngredient> initiallySelected = new HashSet<>();
+
+        if (fromPantry && meal != null) {
+            String email = getIntent().getStringExtra("email");
+            if (email == null || email.trim().isEmpty()) {
+                email = new SessionManager(this).getEmail();
+            }
+            if (email == null || email.trim().isEmpty()) {
+                email = "global";
+            }
+
+            RecipeRecommendationPersistant recPersistant =
+                    new RecipeRecommendationPersistant(this);
+            List<RecipeIngredient> missingIngredients =
+                    recPersistant.getMissingRecipeIngredients(meal, email);
+            initiallySelected.addAll(missingIngredients);
+        } else if (ingredients != null) {
+            initiallySelected.addAll(ingredients);
+        }
+
         adapter = new RecipeChecklistAdapter(
                 ingredients,
-                currentServings
+                currentServings,
+                initiallySelected
         );
 
         rvRecipeIngredients.setAdapter(adapter);

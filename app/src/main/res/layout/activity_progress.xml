@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sh_surface"
+    android:orientation="vertical">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="20dp"
+                android:text="Track your progress"
+                android:textColor="@color/sh_ink"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <!-- Weekly Progress Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/sh_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/sh_divider"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Weekly Progress"
+                        android:textColor="@color/sh_ink"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <!-- Calories -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Calories"
+                            android:textColor="@color/sh_ink_soft"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvCaloriesValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="0"
+                            android:textColor="@color/sh_ink"
+                            android:textSize="24sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tvCaloriesTarget"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/progress_target_unavailable"
+                            android:textColor="@color/sh_ink_soft"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <!-- Nutrition target bars -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Fat" android:textColor="@color/sh_ink" android:textSize="14sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/tvFatPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="?" android:textColor="@color/sh_ink" android:textSize="14sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressFat" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp" android:max="100" android:progress="0" app:indicatorColor="@color/sh_primary" app:trackColor="@color/sh_divider" app:trackCornerRadius="4dp" />
+                        <TextView android:id="@+id/tvFatDetails" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0 g" android:textColor="@color/sh_ink_soft" android:textSize="12sp" />
+
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center_vertical" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Protein" android:textColor="@color/sh_ink" android:textSize="14sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/tvProteinPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="?" android:textColor="@color/sh_ink" android:textSize="14sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressProtein" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp" android:max="100" android:progress="0" app:indicatorColor="@color/sh_primary" app:trackColor="@color/sh_divider" app:trackCornerRadius="4dp" />
+                        <TextView android:id="@+id/tvProteinDetails" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0 g" android:textColor="@color/sh_ink_soft" android:textSize="12sp" />
+
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:gravity="center_vertical" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Carbs" android:textColor="@color/sh_ink" android:textSize="14sp" android:textStyle="bold" />
+                            <TextView android:id="@+id/tvCarbPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="?" android:textColor="@color/sh_ink" android:textSize="14sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressCarb" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="8dp" android:max="100" android:progress="0" app:indicatorColor="@color/sh_primary" app:trackColor="@color/sh_divider" app:trackCornerRadius="4dp" />
+                        <TextView android:id="@+id/tvCarbDetails" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0 g" android:textColor="@color/sh_ink_soft" android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Latest Measurements -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:text="Latest Measurements"
+                android:textColor="@color/sh_ink"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/sh_card"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/sh_divider"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Weight"
+                        android:textColor="@color/sh_ink"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvWeightValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="74.2 Kg"
+                        android:textColor="@color/sh_ink"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvFatMass"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="21% Fat Mass"
+                        android:textColor="@color/sh_ink_soft"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTrackWeight"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="16dp"
+                        android:text="Track new weight"
+                        android:textAllCaps="false"
+                        app:backgroundTint="@color/sh_primary"
+                        app:cornerRadius="20dp"
+                        app:icon="@drawable/ic_star" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/sh_card"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
+
+</LinearLayout>
